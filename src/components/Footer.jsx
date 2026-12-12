@@ -132,6 +132,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/#fun-masti" className="hover:text-[#2C1E16] transition-colors">
+                  Fun, Masti &amp; Hangouts
+                </Link>
+              </li>
+              <li>
                 <Link to="/#location" className="hover:text-[#2C1E16] transition-colors">
                   Ballygunge Café Location
                 </Link>

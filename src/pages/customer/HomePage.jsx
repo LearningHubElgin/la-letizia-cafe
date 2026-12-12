@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   Clock,
+  Film,
   MapPin,
   Sparkles,
   Coffee,
@@ -26,6 +27,7 @@ import { CAFE_INFO } from '../../data/cafeInfo';
 import SignatureHighlights from '../../components/SignatureHighlights';
 import MocktailShowcase from '../../components/MocktailShowcase';
 import InteriorShowcase from '../../components/InteriorShowcase';
+import FunMastiShowcase from '../../components/FunMastiShowcase';
 
 const FACILITY_ICONS = {
   Armchair,
@@ -40,80 +42,277 @@ const FACILITY_ICONS = {
   Car,
 };
 
+const HERO_VIDEO_DURATION_MS = 30000;
+const HERO_PHOTO_DURATION_MS = 10000;
+
+const HERO_BANNER_SLIDES = [
+  {
+    id: 'intro-video',
+    type: 'video',
+    src: '/videos/la-letizia-intro.mp4',
+    poster: '/images/hero-bg-ai.jpg',
+    label: 'Intro Film',
+    durationMs: HERO_VIDEO_DURATION_MS,
+  },
+  {
+    id: 'ai-lounge',
+    type: 'image',
+    src: '/images/hero-bg-ai.jpg',
+    label: 'Velvet Lounge',
+    durationMs: HERO_PHOTO_DURATION_MS,
+  },
+  {
+    id: 'ai-rooftop',
+    type: 'image',
+    src: '/images/hero-bg-ai-2.jpg',
+    label: 'Rooftop Twilight',
+    durationMs: HERO_PHOTO_DURATION_MS,
+  },
+  {
+    id: 'ai-bar',
+    type: 'image',
+    src: '/images/hero-bg-ai-3.jpg',
+    label: 'Espresso & Mocktail Bar',
+    durationMs: HERO_PHOTO_DURATION_MS,
+  },
+];
+
 export default function HomePage() {
   const { menuItems } = useCafe();
-  const [heroVideoFailed, setHeroVideoFailed] = useState(false);
   const featuredItems = menuItems.filter((item) => item.featured).slice(0, 4);
+
+  const [videoFailed, setVideoFailed] = useState(false);
+  const [activeBannerIndex, setActiveBannerIndex] = useState(() =>
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? 1
+      : 0
+  );
+  const videoRef = useRef(null);
+
+  const advanceToNextPhoto = useCallback(() => {
+    setActiveBannerIndex((prev) => {
+      const next = prev + 1;
+      if (next >= HERO_BANNER_SLIDES.length) {
+        return videoFailed ? 1 : 0;
+      }
+      return next;
+    });
+  }, [videoFailed]);
+
+  // Control video playback & 30s video -> 10s AI photo auto-slide cycle
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isVideoActive = activeBannerIndex === 0 && !videoFailed;
+
+    if (videoRef.current) {
+      if (isVideoActive) {
+        videoRef.current.currentTime = 0;
+        videoRef.current.play().catch(() => {});
+      } else {
+        videoRef.current.pause();
+      }
+    }
+
+    if (prefersReduced) return undefined;
+
+    const delay = isVideoActive ? HERO_VIDEO_DURATION_MS : HERO_PHOTO_DURATION_MS;
+    const timer = window.setTimeout(advanceToNextPhoto, delay);
+    return () => window.clearTimeout(timer);
+  }, [activeBannerIndex, videoFailed, advanceToNextPhoto]);
+
+  const currentSlide = HERO_BANNER_SLIDES[activeBannerIndex] || HERO_BANNER_SLIDES[1];
 
   return (
     <div>
       {/* Hero Section */}
-      <section
-        data-scroll-reveal
-        className="hero-entrance relative overflow-hidden bg-[#2C1E16] text-[#FAF6F0]"
-      >
-        <div
-          className="absolute inset-0 bg-cover bg-center opacity-35"
-          style={{
-            backgroundImage: "url('/images/menu/hero-cafe.jpg')",
-          }}
-        />
-        {!heroVideoFailed && (
+      <section className="hero-entrance is-revealed relative overflow-hidden bg-[#2C1E16] text-[#FAF6F0]">
+        {/* Layered Banner: 30s Intro Video -> 10s Auto-Sliding AI Photos */}
+        {!videoFailed && (
           <video
-            className="absolute inset-0 h-full w-full object-cover"
+            ref={videoRef}
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              activeBannerIndex === 0 ? 'opacity-100' : 'opacity-0 pointer-events-none'
+            }`}
             src="/videos/la-letizia-intro.mp4"
-            poster="/images/menu/hero-cafe.jpg"
+            poster="/images/hero-bg-ai.jpg"
             autoPlay
-            loop
             muted
             playsInline
-            onError={() => setHeroVideoFailed(true)}
+            preload="auto"
+            onEnded={() => setActiveBannerIndex(1)}
+            onError={() => {
+              setVideoFailed(true);
+              setActiveBannerIndex((prev) => (prev === 0 ? 1 : prev));
+            }}
             aria-hidden="true"
           />
         )}
+
+        {HERO_BANNER_SLIDES.filter((slide) => slide.type === 'image').map((slide) => {
+          const slideIndex = HERO_BANNER_SLIDES.findIndex((s) => s.id === slide.id);
+          const isActive = activeBannerIndex === slideIndex;
+          return (
+            <img
+              key={slide.id}
+              src={slide.src}
+              alt=""
+              aria-hidden="true"
+              fetchPriority={slideIndex === 1 ? 'high' : undefined}
+              decoding="async"
+              className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                isActive
+                  ? 'opacity-100 hero-bg-kenburns'
+                  : 'opacity-0 pointer-events-none'
+              }`}
+            />
+          );
+        })}
+
         <div className="hero-video-scrim absolute inset-0" />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32 lg:py-36">
-          <div className="hero-copy max-w-2xl space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F2EAE0]/80 border border-[#FAF6F0]/40 text-xs font-semibold uppercase tracking-[0.18em] text-[#2C1E16]">
-              <Sparkles className="w-3.5 h-3.5 text-[#2C1E16]" />
-              {CAFE_INFO.name} • Ballygunge, Kolkata
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 sm:py-24 lg:py-28">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="hero-copy lg:col-span-7 max-w-2xl space-y-6">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F2EAE0]/85 border border-[#FAF6F0]/40 text-xs font-semibold uppercase tracking-[0.18em] text-[#2C1E16]">
+                <Sparkles className="w-3.5 h-3.5 text-[#2C1E16]" />
+                {CAFE_INFO.name} • Ballygunge, Kolkata
+              </div>
+
+              <h1 className="hero-title font-serif text-4xl sm:text-6xl lg:text-[4.25rem] font-bold leading-[1.08] tracking-tight">
+                {CAFE_INFO.name}
+              </h1>
+
+              <p className="hero-subtitle text-lg sm:text-2xl font-semibold text-[#FAF6F0] leading-snug">
+                Crafted Coffee, Fresh Viennoiserie &amp; Warm Moments
+              </p>
+
+              <p className="text-sm sm:text-lg text-[#FAF6F0]/85 leading-relaxed max-w-xl">
+                Step into {CAFE_INFO.name}—where artisanal cold coffees and charcoal-grilled
+                kebabs meet rooftop cabanas, open mic nights, and unhurried conversation.
+              </p>
+
+              {/* CTAs */}
+              <div className="hero-actions flex flex-wrap items-center gap-3.5 pt-2">
+                <Link
+                  to="/reserve"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#C86D51] hover:bg-[#B8860B] text-[#2C1E16] font-semibold text-sm shadow-lg transition-all duration-300 hover:-translate-y-0.5"
+                >
+                  Reserve a Table
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  to="/menu"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#FAF6F0]/10 hover:bg-[#FAF6F0]/20 border border-[#FAF6F0]/30 text-[#FAF6F0] font-semibold text-sm backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5"
+                >
+                  Explore Menu
+                </Link>
+              </div>
+
+              {/* Hours & Location Strip */}
+              <div className="pt-6 sm:pt-8 flex flex-wrap gap-x-6 gap-y-3 text-xs sm:text-sm text-[#FAF6F0]/85 border-t border-[#FAF6F0]/20">
+                <div className="flex items-center gap-2">
+                  <Clock className="w-4 h-4 text-[#FAF6F0] shrink-0" />
+                  <span>{CAFE_INFO.hours} (Late-Night Rooftop)</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <MapPin className="w-4 h-4 text-[#FAF6F0] shrink-0" />
+                  <span>{CAFE_INFO.address}</span>
+                </div>
+              </div>
             </div>
 
-            <h1 className="hero-title font-serif text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight">
-              {CAFE_INFO.name}
-            </h1>
+            {/* Editorial Mirror Reflection Showcase Card */}
+            <div className="hero-mirror-card lg:col-span-5 max-w-sm sm:max-w-md w-full mx-auto lg:ml-auto">
+              <div className="relative rounded-3xl overflow-hidden border border-[#B8860B]/45 bg-[#1E130D] shadow-[0_24px_56px_rgba(0,0,0,0.45)] group">
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <img
+                    src="/images/hero-mirror-card-ai.jpg"
+                    alt="Iced coffee and freshly baked croissant beside an arched brass mirror at La Letizia Cafe"
+                    fetchPriority="high"
+                    decoding="async"
+                    className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="hero-mirror-sheen absolute inset-0 pointer-events-none"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-[#1E130D]/80 via-transparent to-transparent pointer-events-none"
+                  />
+                  <div className="absolute bottom-3.5 inset-x-4 flex items-center justify-between gap-2">
+                    <div>
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#F2EAE0]/80">
+                        Artisanal Pour &amp; Bake
+                      </p>
+                      <p className="font-serif text-sm sm:text-base font-semibold text-[#FAF6F0]">
+                        Warm Mirrors, Slow Mornings
+                      </p>
+                    </div>
+                    <span className="px-2.5 py-1 rounded-full bg-[#FAF6F0]/15 backdrop-blur-md border border-[#FAF6F0]/25 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FAF6F0] shrink-0">
+                      11 AM – 2 AM
+                    </span>
+                  </div>
+                </div>
+              </div>
 
-            <p className="hero-subtitle text-xl sm:text-2xl font-semibold text-[#FAF6F0] leading-snug">
-              Crafted Coffee, Fresh Viennoiserie &amp; Warm Moments
-            </p>
-
-            <p className="text-base sm:text-lg text-[#FAF6F0]/80 leading-relaxed max-w-xl">
-              Step into {CAFE_INFO.name}—where artisanal cold coffees and charcoal-grilled
-              kebabs meet rooftop cabanas, open mic nights, and unhurried conversation.
-            </p>
-
-            {/* CTAs */}
-            <div className="hero-actions flex flex-wrap items-center gap-4 pt-2">
-              <Link
-                to="/reserve"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#C86D51] hover:bg-[#B8860B] text-[#2C1E16] font-semibold text-sm shadow-lg transition-all duration-300 hover:-translate-y-0.5"
+              {/* Subtle CSS Mirror Reflection below card */}
+              <div
+                aria-hidden="true"
+                className="hero-mirror-reflection hidden sm:block relative h-16 mx-3 mt-1 rounded-t-2xl overflow-hidden pointer-events-none select-none"
               >
-                Reserve a Table
-              </Link>
+                <img
+                  src="/images/hero-mirror-card-ai.jpg"
+                  alt=""
+                  className="w-full h-full object-cover object-bottom -scale-y-100 blur-[1.5px] opacity-60"
+                />
+              </div>
             </div>
+          </div>
+        </div>
 
-            {/* Hours & Location Strip */}
-            <div className="pt-8 flex flex-wrap gap-6 text-xs sm:text-sm text-[#FAF6F0]/85 border-t border-[#FAF6F0]/20">
-              <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-[#FAF6F0]" />
-                <span>{CAFE_INFO.hours} (Late-Night Rooftop)</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-[#FAF6F0]" />
-                <span>{CAFE_INFO.address}</span>
-              </div>
-            </div>
+        {/* Banner Controls Bar (30s Intro Film & 10s AI Photo Switcher) */}
+        <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6 flex flex-wrap items-center justify-between gap-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#1E130D]/65 backdrop-blur-md border border-[#FAF6F0]/20 text-[11px] font-medium text-[#FAF6F0]/90">
+            {currentSlide.type === 'video' ? (
+              <Film className="w-3.5 h-3.5 text-[#C86D51]" />
+            ) : (
+              <Sparkles className="w-3.5 h-3.5 text-[#C86D51]" />
+            )}
+            <span>{currentSlide.label}</span>
+            <span className="text-[#FAF6F0]/50">•</span>
+            <span className="text-[#FAF6F0]/75">
+              {currentSlide.type === 'video' ? '30s Film' : '10s Slide'}
+            </span>
+          </div>
+
+          <div
+            className="inline-flex items-center gap-1.5 p-1 rounded-full bg-[#1E130D]/65 backdrop-blur-md border border-[#FAF6F0]/20"
+            role="tablist"
+            aria-label="Hero banner slides"
+          >
+            {HERO_BANNER_SLIDES.map((slide, idx) => {
+              if (slide.type === 'video' && videoFailed) return null;
+              const isActive = activeBannerIndex === idx;
+              return (
+                <button
+                  key={slide.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-label={`Show ${slide.label}`}
+                  onClick={() => setActiveBannerIndex(idx)}
+                  className={`relative overflow-hidden px-3 py-1 rounded-full text-[11px] font-semibold transition-all duration-300 cursor-pointer ${
+                    isActive
+                      ? 'bg-[#C86D51] text-[#2C1E16] shadow-sm'
+                      : 'text-[#FAF6F0]/80 hover:text-[#FAF6F0] hover:bg-[#FAF6F0]/10'
+                  }`}
+                >
+                  {slide.type === 'video' ? 'Film' : `0${idx}`}
+                </button>
+              );
+            })}
           </div>
         </div>
         <div className="hero-scroll-cue" aria-hidden="true" />
@@ -128,9 +327,14 @@ export default function HomePage() {
       {/* Café Experience & Ambiance */}
       <section
         data-scroll-reveal
-        className="editorial-section bg-[#F2EAE0] border-y border-[#B8860B]/10 py-20 sm:py-24"
+        className="editorial-section relative overflow-hidden bg-[#F2EAE0] border-y border-[#B8860B]/10 py-20 sm:py-24"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-cover bg-center opacity-[0.06] pointer-events-none"
+          style={{ backgroundImage: "url('/images/hero-bg-ai.jpg')" }}
+        />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-5 space-y-5">
               <p className="editorial-kicker text-xs uppercase tracking-[0.2em] text-[#2C1E16] font-semibold">
@@ -239,6 +443,9 @@ export default function HomePage() {
           })}
         </div>
       </section>
+
+      {/* Fun & Masti Auto-Sliding Moments */}
+      <FunMastiShowcase />
 
       {/* Location & Contact Map Section */}
       <section
