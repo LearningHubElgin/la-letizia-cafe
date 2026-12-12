@@ -171,102 +171,52 @@ export default function HomePage() {
 
         <div className="hero-video-scrim absolute inset-0" />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 sm:py-24 lg:py-28">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="hero-copy lg:col-span-7 max-w-2xl space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F2EAE0]/85 border border-[#FAF6F0]/40 text-xs font-semibold uppercase tracking-[0.18em] text-[#2C1E16]">
-                <Sparkles className="w-3.5 h-3.5 text-[#2C1E16]" />
-                {CAFE_INFO.name} • Ballygunge, Kolkata
-              </div>
-
-              <h1 className="hero-title font-serif text-4xl sm:text-6xl lg:text-[4.25rem] font-bold leading-[1.08] tracking-tight">
-                {CAFE_INFO.name}
-              </h1>
-
-              <p className="hero-subtitle text-lg sm:text-2xl font-semibold text-[#FAF6F0] leading-snug">
-                Crafted Coffee, Fresh Viennoiserie &amp; Warm Moments
-              </p>
-
-              <p className="text-sm sm:text-lg text-[#FAF6F0]/85 leading-relaxed max-w-xl">
-                Step into {CAFE_INFO.name}—where artisanal cold coffees and charcoal-grilled
-                kebabs meet rooftop cabanas, open mic nights, and unhurried conversation.
-              </p>
-
-              {/* CTAs */}
-              <div className="hero-actions flex flex-wrap items-center gap-3.5 pt-2">
-                <Link
-                  to="/reserve"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#C86D51] hover:bg-[#B8860B] text-[#2C1E16] font-semibold text-sm shadow-lg transition-all duration-300 hover:-translate-y-0.5"
-                >
-                  Reserve a Table
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  to="/menu"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#FAF6F0]/10 hover:bg-[#FAF6F0]/20 border border-[#FAF6F0]/30 text-[#FAF6F0] font-semibold text-sm backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5"
-                >
-                  Explore Menu
-                </Link>
-              </div>
-
-              {/* Hours & Location Strip */}
-              <div className="pt-6 sm:pt-8 flex flex-wrap gap-x-6 gap-y-3 text-xs sm:text-sm text-[#FAF6F0]/85 border-t border-[#FAF6F0]/20">
-                <div className="flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-[#FAF6F0] shrink-0" />
-                  <span>{CAFE_INFO.hours} (Late-Night Rooftop)</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <MapPin className="w-4 h-4 text-[#FAF6F0] shrink-0" />
-                  <span>{CAFE_INFO.address}</span>
-                </div>
-              </div>
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16 sm:py-28 lg:py-32">
+          <div className="hero-copy max-w-2xl space-y-6">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F2EAE0]/85 border border-[#FAF6F0]/40 text-xs font-semibold uppercase tracking-[0.18em] text-[#2C1E16]">
+              <Sparkles className="w-3.5 h-3.5 text-[#2C1E16]" />
+              {CAFE_INFO.name} • Ballygunge, Kolkata
             </div>
 
-            {/* Editorial Mirror Reflection Showcase Card */}
-            <div className="hero-mirror-card lg:col-span-5 max-w-sm sm:max-w-md w-full mx-auto lg:ml-auto">
-              <div className="relative rounded-3xl overflow-hidden border border-[#B8860B]/45 bg-[#1E130D] shadow-[0_24px_56px_rgba(0,0,0,0.45)] group">
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  <img
-                    src="/images/hero-mirror-card-ai.jpg"
-                    alt="Iced coffee and freshly baked croissant beside an arched brass mirror at La Letizia Cafe"
-                    fetchPriority="high"
-                    decoding="async"
-                    className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="hero-mirror-sheen absolute inset-0 pointer-events-none"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#1E130D]/80 via-transparent to-transparent pointer-events-none"
-                  />
-                  <div className="absolute bottom-3.5 inset-x-4 flex items-center justify-between gap-2">
-                    <div>
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#F2EAE0]/80">
-                        Artisanal Pour &amp; Bake
-                      </p>
-                      <p className="font-serif text-sm sm:text-base font-semibold text-[#FAF6F0]">
-                        Warm Mirrors, Slow Mornings
-                      </p>
-                    </div>
-                    <span className="px-2.5 py-1 rounded-full bg-[#FAF6F0]/15 backdrop-blur-md border border-[#FAF6F0]/25 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FAF6F0] shrink-0">
-                      11 AM – 2 AM
-                    </span>
-                  </div>
-                </div>
-              </div>
+            <h1 className="hero-title font-serif text-4xl sm:text-6xl lg:text-[4.25rem] font-bold leading-[1.08] tracking-tight">
+              {CAFE_INFO.name}
+            </h1>
 
-              {/* Subtle CSS Mirror Reflection below card */}
-              <div
-                aria-hidden="true"
-                className="hero-mirror-reflection hidden sm:block relative h-16 mx-3 mt-1 rounded-t-2xl overflow-hidden pointer-events-none select-none"
+            <p className="hero-subtitle text-lg sm:text-2xl font-semibold text-[#FAF6F0] leading-snug">
+              Crafted Coffee, Fresh Viennoiserie &amp; Warm Moments
+            </p>
+
+            <p className="text-sm sm:text-lg text-[#FAF6F0]/85 leading-relaxed max-w-xl">
+              Step into {CAFE_INFO.name}—where artisanal cold coffees and charcoal-grilled
+              kebabs meet rooftop cabanas, open mic nights, and unhurried conversation.
+            </p>
+
+            {/* CTAs */}
+            <div className="hero-actions flex flex-wrap items-center gap-3.5 pt-2">
+              <Link
+                to="/reserve"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#C86D51] hover:bg-[#B8860B] text-[#2C1E16] font-semibold text-sm shadow-lg transition-all duration-300 hover:-translate-y-0.5"
               >
-                <img
-                  src="/images/hero-mirror-card-ai.jpg"
-                  alt=""
-                  className="w-full h-full object-cover object-bottom -scale-y-100 blur-[1.5px] opacity-60"
-                />
+                Reserve a Table
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                to="/menu"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#FAF6F0]/10 hover:bg-[#FAF6F0]/20 border border-[#FAF6F0]/30 text-[#FAF6F0] font-semibold text-sm backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5"
+              >
+                Explore Menu
+              </Link>
+            </div>
+
+            {/* Hours & Location Strip */}
+            <div className="pt-6 sm:pt-8 flex flex-wrap gap-x-6 gap-y-3 text-xs sm:text-sm text-[#FAF6F0]/85 border-t border-[#FAF6F0]/20">
+              <div className="flex items-center gap-2">
+                <Clock className="w-4 h-4 text-[#FAF6F0] shrink-0" />
+                <span>{CAFE_INFO.hours} (Late-Night Rooftop)</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <MapPin className="w-4 h-4 text-[#FAF6F0] shrink-0" />
+                <span>{CAFE_INFO.address}</span>
               </div>
             </div>
           </div>
