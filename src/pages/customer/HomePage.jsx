@@ -23,9 +23,9 @@ import {
 import { useCafe } from '../../context/CafeContext';
 import { SEATING_ZONES } from '../../data/seedData';
 import { CAFE_INFO } from '../../data/cafeInfo';
-import { formatCurrency } from '../../utils/formatters';
-import MenuImage from '../../components/MenuImage';
-import VegBadge from '../../components/VegBadge';
+import SignatureHighlights from '../../components/SignatureHighlights';
+import MocktailShowcase from '../../components/MocktailShowcase';
+import InteriorShowcase from '../../components/InteriorShowcase';
 
 const FACILITY_ICONS = {
   Armchair,
@@ -120,71 +120,10 @@ export default function HomePage() {
       </section>
 
       {/* Signature Highlights */}
-      <section
-        data-scroll-reveal
-        className="editorial-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24"
-      >
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-          <div>
-            <p className="editorial-kicker text-xs uppercase tracking-[0.2em] text-[#2C1E16] font-semibold mb-1.5">
-              House Favorites
-            </p>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#2C1E16]">
-              Signature Highlights
-            </h2>
-          </div>
-          <Link
-            to="/menu"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#4A3525] hover:text-[#2C1E16] transition-colors"
-          >
-            Explore Full Menu
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
+      <SignatureHighlights featuredItems={featuredItems} />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {featuredItems.map((item) => {
-            const available = item.isAvailable ?? item.available ?? true;
-            return (
-              <div
-                key={item.id}
-                className="group bg-[#F2EAE0] rounded-2xl border border-[#B8860B]/15 overflow-hidden shadow-[0_6px_20px_rgba(44,30,22,0.04)] hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(44,30,22,0.12)] transition-[transform,box-shadow,border-color] duration-300 flex flex-col"
-              >
-                <div className="relative aspect-[16/9] overflow-hidden bg-[#F2EAE0]">
-                  <MenuImage
-                    src={item.image}
-                    alt={item.name}
-                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-[400ms]"
-                  />
-                  {!available && (
-                    <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#FAF6F0]/85 text-[#2C1E16]">
-                      Sold Out
-                    </span>
-                  )}
-                </div>
-                <div className="p-5">
-                  <div>
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="flex items-start gap-2">
-                        <VegBadge isVeg={item.isVeg} className="mt-1" />
-                        <h3 className="font-serif text-lg font-semibold text-[#2C1E16] leading-snug">
-                          {item.name}
-                        </h3>
-                      </div>
-                      <span className="font-semibold text-sm text-[#2C1E16] shrink-0">
-                        {formatCurrency(item.price)}
-                      </span>
-                    </div>
-                    <p className="text-sm text-[#4A3525]/85 mt-2 line-clamp-2 leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
+      {/* Mocktails & Coolers Showcase */}
+      <MocktailShowcase />
 
       {/* Café Experience & Ambiance */}
       <section
@@ -246,9 +185,10 @@ export default function HomePage() {
                   </div>
                   <Link
                     to={`/reserve?zone=${encodeURIComponent(zone.id)}`}
-                    className="text-xs font-semibold text-[#2C1E16] hover:text-[#2C1E16] inline-flex items-center gap-1 pt-1"
+                    className="group/link text-xs font-semibold text-[#2C1E16] hover:text-[#C86D51] transition-colors inline-flex items-center gap-1 pt-1"
                   >
-                    Reserve this space <ArrowRight className="w-3.5 h-3.5" />
+                    Reserve this space{' '}
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover/link:translate-x-1" />
                   </Link>
                 </div>
               ))}
@@ -256,6 +196,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Cafe Interior & Spaces Showcase */}
+      <InteriorShowcase />
 
       {/* Available Facilities & Amenities */}
       <section

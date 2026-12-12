@@ -7,7 +7,24 @@ const REVEAL_SELECTOR = '[data-scroll-reveal], [data-facility-reveal]';
 
 export default function CustomerLayout() {
   const layoutRef = useRef(null);
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const targetId = hash.slice(1);
+      const scrollToTarget = () => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      };
+      const frameId = window.requestAnimationFrame(scrollToTarget);
+      return () => window.cancelAnimationFrame(frameId);
+    }
+
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    return undefined;
+  }, [pathname, hash]);
 
   useEffect(() => {
     const revealTargets = layoutRef.current?.querySelectorAll(REVEAL_SELECTOR);

@@ -63,7 +63,8 @@ function resolveCategoryFromPath(filePath, fileName) {
   if (
     normalized.includes('/moment and environment/') ||
     normalized.includes('/environment/') ||
-    normalized.includes('/enviroment/')
+    normalized.includes('/enviroment/') ||
+    normalized.includes('/enterior/')
   ) {
     return 'Moment and Environment';
   }
@@ -71,6 +72,25 @@ function resolveCategoryFromPath(filePath, fileName) {
     return ROOT_FILE_CATEGORY_MAP[fileName];
   }
   return 'Moment and Environment';
+}
+
+// Prefer full-resolution folders over 206x206 thumbnail folders when deduplicating
+function getFolderPriority(filePath) {
+  const normalized = filePath.toLowerCase();
+  if (
+    normalized.includes('/enviroment/') ||
+    normalized.includes('/moment and environment/') ||
+    normalized.includes('/food/') ||
+    normalized.includes('/food image/') ||
+    normalized.includes('/review/') ||
+    normalized.includes('/photos and reviews/')
+  ) {
+    return 0;
+  }
+  if (normalized.includes('/enterior/') || normalized.includes('/delicious/')) {
+    return 2;
+  }
+  return 1;
 }
 
 const galleryModules = import.meta.glob(
@@ -81,14 +101,18 @@ const galleryModules = import.meta.glob(
 const seenFiles = new Set();
 
 export const GALLERY_ITEMS = Object.entries(galleryModules)
-  .sort(([a], [b]) => a.localeCompare(b))
+  .sort(([a], [b]) => {
+    const priorityDiff = getFolderPriority(a) - getFolderPriority(b);
+    return priorityDiff !== 0 ? priorityDiff : a.localeCompare(b);
+  })
   .reduce((acc, [filePath, imageUrl], index) => {
     const fileName = filePath.split('/').pop() || `photo-${index + 1}`;
-    if (seenFiles.has(fileName)) return acc;
-    seenFiles.add(fileName);
+    const canonicalName = fileName.replace(/\s*\(\d+\)(?=\.[^.]+$)/, '');
+    if (seenFiles.has(canonicalName)) return acc;
+    seenFiles.add(canonicalName);
 
-    const category = resolveCategoryFromPath(filePath, fileName);
-    const title = fileName
+    const category = resolveCategoryFromPath(filePath, canonicalName);
+    const title = canonicalName
       .replace(/\.[^.]+$/, '')
       .replace(/[_-]+/g, ' ')
       .trim();

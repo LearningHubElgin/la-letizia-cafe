@@ -117,6 +117,16 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/#mocktails" className="hover:text-[#2C1E16] transition-colors">
+                  Mocktails &amp; Summer Sips
+                </Link>
+              </li>
+              <li>
+                <Link to="/#interior" className="hover:text-[#2C1E16] transition-colors">
+                  Café Interior &amp; Spaces
+                </Link>
+              </li>
+              <li>
                 <Link to="/#facilities" className="hover:text-[#2C1E16] transition-colors">
                   Open Mic &amp; Drive-Through
                 </Link>
