@@ -67,20 +67,6 @@ export const FUN_MASTI_ITEMS = [
     imageUrl: findEnvImage('473377796_'),
   },
   {
-    id: 'fm-sheesha-craft',
-    title: 'Artisanal Sheesha Lounge',
-    mood: 'Sheesha Vibes',
-    caption: 'Smooth aromatic flavours crafted for relaxed evening conversations.',
-    imageUrl: findEnvImage('467879353_'),
-  },
-  {
-    id: 'fm-royal-hookah',
-    title: 'Signature Hookah Nights',
-    mood: 'Sheesha Vibes',
-    caption: 'Ornate lounge pieces & mellow twilight ambiance for unhurried nights.',
-    imageUrl: findEnvImage('486127538_'),
-  },
-  {
     id: 'fm-rooftop-cabana',
     title: 'Sunlit Rooftop Cabana',
     mood: 'Rooftop Vibes',

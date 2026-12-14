@@ -3,7 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
 
-const REVEAL_SELECTOR = '[data-scroll-reveal], [data-facility-reveal]';
+const REVEAL_SELECTOR = '[data-scroll-reveal]';
 
 export default function CustomerLayout() {
   const layoutRef = useRef(null);
@@ -47,7 +47,7 @@ export default function CustomerLayout() {
           }
         });
       },
-      { threshold: 0.06, rootMargin: '0px 0px -12px 0px' }
+      { threshold: 0.01, rootMargin: '0px 0px -8px 0px' }
     );
 
     const observeTarget = (target) => {
@@ -56,8 +56,13 @@ export default function CustomerLayout() {
     };
 
     revealTargets.forEach((target) => {
-      target.classList.remove('is-revealed');
-      observeTarget(target);
+      const rect = target.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.95 && rect.bottom > 0) {
+        target.classList.add('is-revealed');
+      } else {
+        target.classList.remove('is-revealed');
+        observeTarget(target);
+      }
     });
 
     const mutationObserver = new MutationObserver((mutations) => {

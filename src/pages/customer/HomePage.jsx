@@ -1,25 +1,16 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
+  ChevronLeft,
+  ChevronRight,
   Clock,
-  Film,
   MapPin,
-  Sparkles,
   Coffee,
   Croissant,
   Sun,
   Phone,
   Navigation,
-  Armchair,
-  Mic,
-  Flame,
-  Wifi,
-  Trees,
-  ParkingSquare,
-  Users,
-  Baby,
-  Car,
 } from 'lucide-react';
 import { useCafe } from '../../context/CafeContext';
 import { SEATING_ZONES } from '../../data/seedData';
@@ -29,19 +20,6 @@ import MocktailShowcase from '../../components/MocktailShowcase';
 import InteriorShowcase from '../../components/InteriorShowcase';
 import FunMastiShowcase from '../../components/FunMastiShowcase';
 
-const FACILITY_ICONS = {
-  Armchair,
-  Mic,
-  Flame,
-  Wifi,
-  Trees,
-  ParkingSquare,
-  Users,
-  Sun,
-  Baby,
-  Car,
-};
-
 const HERO_VIDEO_DURATION_MS = 30000;
 const HERO_PHOTO_DURATION_MS = 10000;
 
@@ -50,29 +28,22 @@ const HERO_BANNER_SLIDES = [
     id: 'intro-video',
     type: 'video',
     src: '/videos/la-letizia-intro.mp4',
-    poster: '/images/hero-bg-ai.jpg',
+    poster: '/images/hero-glasshouse.jpg',
     label: 'Intro Film',
     durationMs: HERO_VIDEO_DURATION_MS,
   },
   {
-    id: 'ai-lounge',
+    id: 'glasshouse-dining',
     type: 'image',
-    src: '/images/hero-bg-ai.jpg',
-    label: 'Velvet Lounge',
+    src: '/images/hero-glasshouse.jpg',
+    label: 'Sunlit Glasshouse',
     durationMs: HERO_PHOTO_DURATION_MS,
   },
   {
-    id: 'ai-rooftop',
+    id: 'glasshouse-night',
     type: 'image',
-    src: '/images/hero-bg-ai-2.jpg',
-    label: 'Rooftop Twilight',
-    durationMs: HERO_PHOTO_DURATION_MS,
-  },
-  {
-    id: 'ai-bar',
-    type: 'image',
-    src: '/images/hero-bg-ai-3.jpg',
-    label: 'Espresso & Mocktail Bar',
+    src: '/images/hero-glasshouse-night.jpg',
+    label: 'Emerald Glasshouse Night',
     durationMs: HERO_PHOTO_DURATION_MS,
   },
 ];
@@ -82,107 +53,135 @@ export default function HomePage() {
   const featuredItems = menuItems.filter((item) => item.featured).slice(0, 4);
 
   const [videoFailed, setVideoFailed] = useState(false);
-  const [activeBannerIndex, setActiveBannerIndex] = useState(() =>
-    typeof window !== 'undefined' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      ? 1
-      : 0
-  );
+  const [activeBannerIndex, setActiveBannerIndex] = useState(0);
   const videoRef = useRef(null);
+  const heroTouchStartX = useRef(null);
 
-  const advanceToNextPhoto = useCallback(() => {
-    setActiveBannerIndex((prev) => {
-      const next = prev + 1;
-      if (next >= HERO_BANNER_SLIDES.length) {
-        return videoFailed ? 1 : 0;
-      }
-      return next;
-    });
-  }, [videoFailed]);
+  const visibleSlides = useMemo(
+    () =>
+      videoFailed
+        ? HERO_BANNER_SLIDES.filter((slide) => slide.type !== 'video')
+        : HERO_BANNER_SLIDES,
+    [videoFailed]
+  );
 
-  // Control video playback & 30s video -> 10s AI photo auto-slide cycle
+  const safeBannerIndex =
+    activeBannerIndex < visibleSlides.length ? activeBannerIndex : 0;
+  const currentSlide = visibleSlides[safeBannerIndex] || visibleSlides[0];
+
+  const advanceBanner = useCallback(
+    (step = 1) => {
+      setActiveBannerIndex((prev) => {
+        const len = visibleSlides.length;
+        return (prev + step + len) % len;
+      });
+    },
+    [visibleSlides.length]
+  );
+
+  // Automatic Hero slideshow: 30s intro film -> 10s per AI background photo
   useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isVideoActive = activeBannerIndex === 0 && !videoFailed;
+    const isVideoActive = currentSlide?.type === 'video';
 
     if (videoRef.current) {
       if (isVideoActive) {
         videoRef.current.currentTime = 0;
-        videoRef.current.play().catch(() => {});
+        videoRef.current.play().catch(() => { });
       } else {
         videoRef.current.pause();
       }
     }
 
-    if (prefersReduced) return undefined;
+    if (visibleSlides.length <= 1) return undefined;
 
-    const delay = isVideoActive ? HERO_VIDEO_DURATION_MS : HERO_PHOTO_DURATION_MS;
-    const timer = window.setTimeout(advanceToNextPhoto, delay);
+    const delay = currentSlide?.durationMs ?? HERO_PHOTO_DURATION_MS;
+    const timer = window.setTimeout(() => advanceBanner(1), delay);
     return () => window.clearTimeout(timer);
-  }, [activeBannerIndex, videoFailed, advanceToNextPhoto]);
+  }, [safeBannerIndex, currentSlide, visibleSlides.length, advanceBanner]);
 
-  const currentSlide = HERO_BANNER_SLIDES[activeBannerIndex] || HERO_BANNER_SLIDES[1];
+  const handleHeroTouchStart = (e) => {
+    heroTouchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleHeroTouchEnd = (e) => {
+    if (heroTouchStartX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? heroTouchStartX.current;
+    const diff = heroTouchStartX.current - endX;
+    if (Math.abs(diff) > 40) {
+      advanceBanner(diff > 0 ? 1 : -1);
+    }
+    heroTouchStartX.current = null;
+  };
 
   return (
     <div>
       {/* Hero Section */}
-      <section className="hero-entrance is-revealed relative overflow-hidden bg-[#2C1E16] text-[#FAF6F0]">
-        {/* Layered Banner: 30s Intro Video -> 10s Auto-Sliding AI Photos */}
-        {!videoFailed && (
-          <video
-            ref={videoRef}
-            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-              activeBannerIndex === 0 ? 'opacity-100' : 'opacity-0 pointer-events-none'
+      <section
+        className="hero-entrance is-revealed relative overflow-hidden bg-[#2C1E16] text-[#FAF6F0]"
+        onTouchStart={handleHeroTouchStart}
+        onTouchEnd={handleHeroTouchEnd}
+      >
+        {/* Horizontal Auto-Sliding Track: 30s Intro Video -> 10s AI Photos */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 overflow-hidden"
+        >
+          <div
+            className="flex h-full transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+            style={{ transform: `translate3d(-${safeBannerIndex * 100}%, 0, 0)` }}
+          >
+            {visibleSlides.map((slide, idx) => {
+              const isActive = safeBannerIndex === idx;
+              if (slide.type === 'video') {
+                return (
+                  <div key={slide.id} className="relative w-full h-full shrink-0 overflow-hidden">
+                    <video
+                      ref={videoRef}
+                      className="h-full w-full object-cover"
+                      src={slide.src}
+                      poster={slide.poster}
+                      autoPlay
+                      muted
+                      playsInline
+                      preload="auto"
+                      onEnded={() => advanceBanner(1)}
+                      onError={() => {
+                        setVideoFailed(true);
+                        setActiveBannerIndex(0);
+                      }}
+                    />
+                  </div>
+                );
+              }
+
+              return (
+                <div key={slide.id} className="relative w-full h-full shrink-0 overflow-hidden">
+                  <img
+                    src={slide.src}
+                    alt=""
+                    fetchPriority={idx <= 1 ? 'high' : undefined}
+                    decoding="async"
+                    className={`h-full w-full object-cover object-center ${isActive ? 'hero-bg-kenburns' : ''
+                      }`}
+                  />
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        <div
+          className={`absolute inset-0 pointer-events-none ${currentSlide.type === 'video' ? 'hero-video-scrim--clear' : 'hero-video-scrim'
             }`}
-            src="/videos/la-letizia-intro.mp4"
-            poster="/images/hero-bg-ai.jpg"
-            autoPlay
-            muted
-            playsInline
-            preload="auto"
-            onEnded={() => setActiveBannerIndex(1)}
-            onError={() => {
-              setVideoFailed(true);
-              setActiveBannerIndex((prev) => (prev === 0 ? 1 : prev));
-            }}
-            aria-hidden="true"
-          />
-        )}
+        />
 
-        {HERO_BANNER_SLIDES.filter((slide) => slide.type === 'image').map((slide) => {
-          const slideIndex = HERO_BANNER_SLIDES.findIndex((s) => s.id === slide.id);
-          const isActive = activeBannerIndex === slideIndex;
-          return (
-            <img
-              key={slide.id}
-              src={slide.src}
-              alt=""
-              aria-hidden="true"
-              fetchPriority={slideIndex === 1 ? 'high' : undefined}
-              decoding="async"
-              className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                isActive
-                  ? 'opacity-100 hero-bg-kenburns'
-                  : 'opacity-0 pointer-events-none'
-              }`}
-            />
-          );
-        })}
-
-        <div className="hero-video-scrim absolute inset-0" />
-
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16 sm:py-28 lg:py-32">
-          <div className="hero-copy max-w-2xl space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F2EAE0]/85 border border-[#FAF6F0]/40 text-xs font-semibold uppercase tracking-[0.18em] text-[#2C1E16]">
-              <Sparkles className="w-3.5 h-3.5 text-[#2C1E16]" />
-              {CAFE_INFO.name} • Ballygunge, Kolkata
-            </div>
-
-            <h1 className="hero-title font-serif text-4xl sm:text-6xl lg:text-[4.25rem] font-bold leading-[1.08] tracking-tight">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-16 lg:px-20 pt-12 pb-20 sm:py-28 lg:py-36">
+          <div className="hero-copy max-w-2xl space-y-4 sm:space-y-6">
+            <h1 className="hero-title font-serif text-3xl sm:text-6xl lg:text-[4.25rem] font-bold leading-[1.08] tracking-tight">
               {CAFE_INFO.name}
             </h1>
 
-            <p className="hero-subtitle text-lg sm:text-2xl font-semibold text-[#FAF6F0] leading-snug">
+            <p className="hero-subtitle text-base sm:text-2xl font-semibold text-[#FAF6F0] leading-snug">
               Crafted Coffee, Fresh Viennoiserie &amp; Warm Moments
             </p>
 
@@ -192,78 +191,65 @@ export default function HomePage() {
             </p>
 
             {/* CTAs */}
-            <div className="hero-actions flex flex-wrap items-center gap-3.5 pt-2">
+            <div className="hero-actions flex flex-wrap items-center gap-3 pt-1 sm:pt-2">
               <Link
                 to="/reserve"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#C86D51] hover:bg-[#B8860B] text-[#2C1E16] font-semibold text-sm shadow-lg transition-all duration-300 hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-[#C86D51] hover:bg-[#B8860B] text-[#2C1E16] font-semibold text-xs sm:text-sm shadow-lg transition-all duration-300 hover:-translate-y-0.5"
               >
                 Reserve a Table
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 to="/menu"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#FAF6F0]/10 hover:bg-[#FAF6F0]/20 border border-[#FAF6F0]/30 text-[#FAF6F0] font-semibold text-sm backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-[#FAF6F0]/10 hover:bg-[#FAF6F0]/20 border border-[#FAF6F0]/30 text-[#FAF6F0] font-semibold text-xs sm:text-sm backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5"
               >
                 Explore Menu
               </Link>
             </div>
 
             {/* Hours & Location Strip */}
-            <div className="pt-6 sm:pt-8 flex flex-wrap gap-x-6 gap-y-3 text-xs sm:text-sm text-[#FAF6F0]/85 border-t border-[#FAF6F0]/20">
+            <div className="pt-4 sm:pt-8 flex flex-col sm:flex-row sm:flex-wrap gap-x-6 gap-y-2.5 text-xs sm:text-sm text-[#FAF6F0]/85 border-t border-[#FAF6F0]/20">
               <div className="flex items-center gap-2">
                 <Clock className="w-4 h-4 text-[#FAF6F0] shrink-0" />
                 <span>{CAFE_INFO.hours} (Late-Night Rooftop)</span>
               </div>
-              <div className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-[#FAF6F0] shrink-0" />
+              <div className="flex items-start sm:items-center gap-2">
+                <MapPin className="w-4 h-4 text-[#FAF6F0] shrink-0 mt-0.5 sm:mt-0" />
                 <span>{CAFE_INFO.address}</span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Banner Controls Bar (30s Intro Film & 10s AI Photo Switcher) */}
-        <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6 flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#1E130D]/65 backdrop-blur-md border border-[#FAF6F0]/20 text-[11px] font-medium text-[#FAF6F0]/90">
-            {currentSlide.type === 'video' ? (
-              <Film className="w-3.5 h-3.5 text-[#C86D51]" />
-            ) : (
-              <Sparkles className="w-3.5 h-3.5 text-[#C86D51]" />
-            )}
-            <span>{currentSlide.label}</span>
-            <span className="text-[#FAF6F0]/50">•</span>
-            <span className="text-[#FAF6F0]/75">
-              {currentSlide.type === 'video' ? '30s Film' : '10s Slide'}
-            </span>
-          </div>
+        {/* Clean Side Arrow Controls (< and >, bottom-right on mobile so text stays full width) */}
+        <button
+          type="button"
+          onClick={() => advanceBanner(-1)}
+          aria-label="Previous slide"
+          className="absolute bottom-4 right-15 sm:bottom-auto sm:right-auto sm:left-6 sm:top-1/2 sm:-translate-y-1/2 z-20 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#1E130D]/65 hover:bg-[#1E130D]/90 backdrop-blur-md border border-[#FAF6F0]/25 text-[#FAF6F0] flex items-center justify-center shadow-lg transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+        >
+          <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
+        </button>
 
+        <button
+          type="button"
+          onClick={() => advanceBanner(1)}
+          aria-label="Next slide"
+          className="absolute bottom-4 right-4 sm:bottom-auto sm:right-6 sm:top-1/2 sm:-translate-y-1/2 z-20 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#1E130D]/65 hover:bg-[#1E130D]/90 backdrop-blur-md border border-[#FAF6F0]/25 text-[#FAF6F0] flex items-center justify-center shadow-lg transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+        >
+          <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
+        </button>
+
+        {/* Live Slide Progress Bar */}
+        <div
+          aria-hidden="true"
+          className="absolute bottom-0 inset-x-0 z-20 h-[3px] bg-[#FAF6F0]/15"
+        >
           <div
-            className="inline-flex items-center gap-1.5 p-1 rounded-full bg-[#1E130D]/65 backdrop-blur-md border border-[#FAF6F0]/20"
-            role="tablist"
-            aria-label="Hero banner slides"
-          >
-            {HERO_BANNER_SLIDES.map((slide, idx) => {
-              if (slide.type === 'video' && videoFailed) return null;
-              const isActive = activeBannerIndex === idx;
-              return (
-                <button
-                  key={slide.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  aria-label={`Show ${slide.label}`}
-                  onClick={() => setActiveBannerIndex(idx)}
-                  className={`relative overflow-hidden px-3 py-1 rounded-full text-[11px] font-semibold transition-all duration-300 cursor-pointer ${
-                    isActive
-                      ? 'bg-[#C86D51] text-[#2C1E16] shadow-sm'
-                      : 'text-[#FAF6F0]/80 hover:text-[#FAF6F0] hover:bg-[#FAF6F0]/10'
-                  }`}
-                >
-                  {slide.type === 'video' ? 'Film' : `0${idx}`}
-                </button>
-              );
-            })}
-          </div>
+            key={`${currentSlide.id}-${safeBannerIndex}`}
+            style={{ animationDuration: `${currentSlide.durationMs}ms` }}
+            className="h-full bg-[#C86D51] hero-slide-progress"
+          />
         </div>
         <div className="hero-scroll-cue" aria-hidden="true" />
       </section>
@@ -277,72 +263,73 @@ export default function HomePage() {
       {/* Café Experience & Ambiance */}
       <section
         data-scroll-reveal
-        className="editorial-section relative overflow-hidden bg-[#F2EAE0] border-y border-[#B8860B]/10 py-20 sm:py-24"
+        className="editorial-section bg-[#F2EAE0] border-y border-[#B8860B]/10 py-10 sm:py-20 lg:py-24"
       >
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-cover bg-center opacity-[0.06] pointer-events-none"
-          style={{ backgroundImage: "url('/images/hero-bg-ai.jpg')" }}
-        />
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-5 space-y-5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 items-center">
+            <div className="lg:col-span-5 space-y-3.5 sm:space-y-5">
               <p className="editorial-kicker text-xs uppercase tracking-[0.2em] text-[#2C1E16] font-semibold">
                 The La Letizia Experience
               </p>
-              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#2C1E16] leading-tight">
+              <h2 className="font-serif text-2xl sm:text-4xl font-bold text-[#2C1E16] leading-tight">
                 A Rooftop &amp; Indoor Haven in Ballygunge
               </h2>
-              <p className="text-sm sm:text-base text-[#4A3525]/85 leading-relaxed">
+              <p className="text-xs sm:text-base text-[#4A3525]/85 leading-relaxed">
                 Located opposite Quest Mall Gate 5, {CAFE_INFO.name} brings together cozy
                 indoor booths, breezy outdoor seating, and a starlit rooftop lounge—perfect
                 for afternoon coffee, open mic evenings, and late-night bites.
               </p>
-              <div className="grid grid-cols-2 gap-4 pt-2">
-                <div className="bg-[#FAF6F0] p-4 rounded-xl border border-[#B8860B]/10">
-                  <Coffee className="w-5 h-5 text-[#2C1E16] mb-2" />
-                  <p className="font-serif font-semibold text-sm">Signature Brews</p>
-                  <p className="text-xs text-[#4A3525]/75 mt-0.5">
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-4 pt-1 sm:pt-2">
+                <div className="bg-[#FAF6F0] p-3 sm:p-4 rounded-xl border border-[#B8860B]/15 shadow-[0_2px_10px_rgba(44,30,22,0.03)]">
+                  <div className="w-8 h-8 rounded-lg bg-[#F2EAE0] text-[#C86D51] flex items-center justify-center mb-2">
+                    <Coffee className="w-4 h-4" />
+                  </div>
+                  <p className="font-serif font-semibold text-xs sm:text-sm text-[#2C1E16]">
+                    Signature Brews
+                  </p>
+                  <p className="text-[11px] sm:text-xs text-[#4A3525]/75 mt-0.5 leading-snug">
                     Cold coffees, lattes &amp; teas
                   </p>
                 </div>
-                <div className="bg-[#FAF6F0] p-4 rounded-xl border border-[#B8860B]/10">
-                  <Croissant className="w-5 h-5 text-[#2C1E16] mb-2" />
-                  <p className="font-serif font-semibold text-sm">Multi-Cuisine Kitchen</p>
-                  <p className="text-xs text-[#4A3525]/75 mt-0.5">
+                <div className="bg-[#FAF6F0] p-3 sm:p-4 rounded-xl border border-[#B8860B]/15 shadow-[0_2px_10px_rgba(44,30,22,0.03)]">
+                  <div className="w-8 h-8 rounded-lg bg-[#F2EAE0] text-[#C86D51] flex items-center justify-center mb-2">
+                    <Croissant className="w-4 h-4" />
+                  </div>
+                  <p className="font-serif font-semibold text-xs sm:text-sm text-[#2C1E16]">
+                    Multi-Cuisine Kitchen
+                  </p>
+                  <p className="text-[11px] sm:text-xs text-[#4A3525]/75 mt-0.5 leading-snug">
                     Kebabs, pizzas, pastas &amp; more
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Seating Zones Preview */}
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {/* Seating Zones Preview (2x2 compact grid on mobile & tablet/desktop) */}
+            <div className="lg:col-span-7 grid grid-cols-2 gap-2.5 sm:gap-4">
               {SEATING_ZONES.map((zone) => (
                 <div
                   key={zone.id}
-                  className="bg-[#FAF6F0] rounded-2xl p-5 border border-[#B8860B]/15 flex flex-col justify-between space-y-3 shadow-[0_4px_16px_rgba(44,30,22,0.03)] hover:border-[#C86D51]/50 hover:shadow-sm transition-all duration-300"
+                  className="bg-[#FAF6F0] rounded-xl sm:rounded-2xl p-3.5 sm:p-5 border border-[#B8860B]/15 flex flex-col justify-between gap-2.5 sm:gap-3 shadow-[0_4px_16px_rgba(44,30,22,0.03)] hover:border-[#C86D51]/50 hover:shadow-sm transition-all duration-300"
                 >
-                  <div className="space-y-1.5">
-                    <div className="flex items-center justify-between">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2C1E16]">
-                        <Sun className="w-3.5 h-3.5" />
-                        Up to {zone.capacity} guests
-                      </span>
-                    </div>
-                    <h3 className="font-serif text-lg font-semibold text-[#2C1E16]">
+                  <div className="space-y-1 sm:space-y-1.5">
+                    <span className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-[#C86D51]">
+                      <Sun className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+                      Up to {zone.capacity} guests
+                    </span>
+                    <h3 className="font-serif text-sm sm:text-lg font-semibold text-[#2C1E16] leading-snug">
                       {zone.label}
                     </h3>
-                    <p className="text-xs text-[#4A3525]/80 leading-relaxed">
+                    <p className="text-[11px] sm:text-xs text-[#4A3525]/80 leading-relaxed line-clamp-3">
                       {zone.description}
                     </p>
                   </div>
                   <Link
                     to={`/reserve?zone=${encodeURIComponent(zone.id)}`}
-                    className="group/link text-xs font-semibold text-[#2C1E16] hover:text-[#C86D51] transition-colors inline-flex items-center gap-1 pt-1"
+                    className="group/link text-[11px] sm:text-xs font-semibold text-[#2C1E16] hover:text-[#C86D51] transition-colors inline-flex items-center gap-1 pt-0.5"
                   >
-                    Reserve this space{' '}
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover/link:translate-x-1" />
+                    Reserve space{' '}
+                    <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 transition-transform duration-300 group-hover/link:translate-x-1" />
                   </Link>
                 </div>
               ))}
@@ -354,46 +341,6 @@ export default function HomePage() {
       {/* Cafe Interior & Spaces Showcase */}
       <InteriorShowcase />
 
-      {/* Available Facilities & Amenities */}
-      <section
-        id="facilities"
-        data-scroll-reveal
-        className="editorial-section scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24"
-      >
-        <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
-          <p className="editorial-kicker text-xs uppercase tracking-[0.2em] text-[#2C1E16] font-semibold">
-            Guest Comforts
-          </p>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#2C1E16]">
-            Available Facilities &amp; Amenities
-          </h2>
-          <p className="text-sm text-[#4A3525]/80">
-            Designed for workdays, family outings, group hangouts, and late-night drives.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 auto-rows-fr gap-4">
-          {CAFE_INFO.facilities.map((facility, index) => {
-            const Icon = FACILITY_ICONS[facility.icon] || Sparkles;
-            return (
-              <div
-                key={facility.id}
-                data-facility-reveal
-                style={{ '--facility-delay': `${index * 55}ms` }}
-                className="min-h-[8.5rem] bg-[#F2EAE0] rounded-2xl border border-[#B8860B]/15 p-4 flex flex-col items-center justify-center text-center gap-3 shadow-[0_4px_16px_rgba(44,30,22,0.03)]"
-              >
-                <div className="w-10 h-10 rounded-full bg-[#FAF6F0] border border-[#B8860B]/15 text-[#C86D51] flex items-center justify-center">
-                  <Icon className="w-5 h-5" strokeWidth={1.7} />
-                </div>
-                <span className="text-xs sm:text-sm font-semibold text-[#2C1E16] leading-snug">
-                  {facility.label}
-                </span>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
       {/* Fun & Masti Auto-Sliding Moments */}
       <FunMastiShowcase />
 
@@ -401,16 +348,16 @@ export default function HomePage() {
       <section
         id="location"
         data-scroll-reveal
-        className="editorial-section scroll-mt-24 bg-[#F2EAE0]/70 border-t border-[#B8860B]/10 py-20 sm:py-24"
+        className="editorial-section scroll-mt-24 bg-[#FAF6F0] border-t border-[#B8860B]/10 py-12 sm:py-20 lg:py-24"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            <div className="lg:col-span-5 bg-[#F2EAE0] rounded-3xl border border-[#B8860B]/15 p-8 sm:p-9 flex flex-col justify-between space-y-7 shadow-sm">
-              <div className="space-y-4">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
+            <div className="lg:col-span-5 bg-[#F2EAE0] rounded-2xl sm:rounded-3xl border border-[#B8860B]/15 p-5 sm:p-8 lg:p-9 flex flex-col justify-between space-y-5 sm:space-y-7 shadow-sm">
+              <div className="space-y-3.5 sm:space-y-4">
                 <p className="editorial-kicker text-xs uppercase tracking-[0.2em] text-[#2C1E16] font-semibold">
                   Find Us
                 </p>
-                <h2 className="font-serif text-3xl font-bold text-[#2C1E16]">
+                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#2C1E16]">
                   Location &amp; Contact
                 </h2>
                 <p className="text-sm text-[#4A3525]/80 leading-relaxed">
@@ -418,35 +365,35 @@ export default function HomePage() {
                   outdoor, or rooftop dining.
                 </p>
 
-                <div className="space-y-3 pt-2 text-sm text-[#2C1E16]">
-                  <div className="flex items-start gap-3">
-                    <span className="location-pin-pulse mt-1">
+                <div className="space-y-2.5 sm:space-y-3 pt-1 text-xs sm:text-sm text-[#2C1E16]">
+                  <div className="flex items-start gap-2.5 sm:gap-3">
+                    <span className="location-pin-pulse mt-0.5 sm:mt-1">
                       <MapPin className="w-4 h-4 text-[#2C1E16]" />
                     </span>
                     <span>{CAFE_INFO.address}</span>
                   </div>
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-2.5 sm:gap-3">
                     <Phone className="w-4 h-4 text-[#2C1E16] shrink-0" />
                     <a
                       href={CAFE_INFO.phoneHref}
-                      className="font-semibold hover:text-[#2C1E16] transition-colors"
+                      className="font-semibold hover:text-[#C86D51] transition-colors"
                     >
                       {CAFE_INFO.phone}
                     </a>
                   </div>
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-2.5 sm:gap-3">
                     <Clock className="w-4 h-4 text-[#2C1E16] shrink-0" />
                     <span>{CAFE_INFO.hours}</span>
                   </div>
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-3 pt-2">
+              <div className="flex flex-wrap gap-2.5 sm:gap-3 pt-1 sm:pt-2">
                 <a
                   href={CAFE_INFO.directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#2C1E16] hover:bg-[#4A3525] text-[#FAF6F0] text-sm font-semibold transition-colors"
+                  className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full bg-[#2C1E16] hover:bg-[#4A3525] text-[#FAF6F0] text-xs sm:text-sm font-semibold transition-colors"
                 >
                   <span className="location-pin-pulse">
                     <Navigation className="w-4 h-4" />
@@ -455,7 +402,7 @@ export default function HomePage() {
                 </a>
                 <a
                   href={CAFE_INFO.phoneHref}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#C86D51] hover:bg-[#B8860B] text-[#2C1E16] text-sm font-semibold transition-colors"
+                  className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full bg-[#C86D51] hover:bg-[#B8860B] text-[#2C1E16] text-xs sm:text-sm font-semibold transition-colors"
                 >
                   <Phone className="w-4 h-4 text-[#2C1E16]" />
                   Call Café
@@ -463,9 +410,9 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 bg-[#F2EAE0] rounded-3xl border border-[#B8860B]/15 overflow-hidden shadow-sm min-h-[360px] flex flex-col">
-              <div className="px-5 py-3.5 border-b border-[#B8860B]/10 flex items-center justify-between bg-[#FAF6F0]">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#4A3525]">
+            <div className="lg:col-span-7 bg-[#F2EAE0] rounded-2xl sm:rounded-3xl border border-[#B8860B]/15 overflow-hidden shadow-sm min-h-[260px] sm:min-h-[360px] flex flex-col">
+              <div className="px-4 sm:px-5 py-3 sm:py-3.5 border-b border-[#B8860B]/10 flex flex-wrap items-center justify-between gap-2 bg-[#FAF6F0]">
+                <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[#4A3525]">
                   Restaurant Location Map
                 </span>
                 <a
@@ -480,7 +427,7 @@ export default function HomePage() {
               <iframe
                 title="La Letizia Cafe & Restro Location Map"
                 src={CAFE_INFO.mapEmbedUrl}
-                className="w-full flex-1 min-h-[280px] border-0"
+                className="w-full flex-1 min-h-[230px] sm:min-h-[280px] border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />

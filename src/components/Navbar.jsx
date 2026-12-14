@@ -3,10 +3,14 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 
 export default function Navbar() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const isHomePage = pathname === '/';
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname, hash]);
 
   useEffect(() => {
     const updateScrollState = () => setIsScrolled(window.scrollY > 8);
@@ -46,25 +50,25 @@ export default function Navbar() {
           : 'bg-[#2C1E16] border-[#B8860B]/40 shadow-[0_4px_18px_rgba(44,30,22,0.18)]'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
         {/* Brand */}
         <Link
           to="/"
-          className="flex items-center gap-2.5 group"
+          className="flex items-center gap-2 sm:gap-2.5 group min-w-0"
           onClick={() => setMobileOpen(false)}
         >
-          <div className="w-10 h-10 rounded-xl bg-[#F2EAE0] border border-[#B8860B]/20 p-1 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#F2EAE0] border border-[#B8860B]/20 p-1 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform shrink-0">
             <img
               src="/images/logo.png"
               alt="La Letizia Cafe & Restro"
               className="w-full h-full object-contain"
             />
           </div>
-          <div>
-            <span className={`font-serif text-xl font-semibold tracking-tight ${isHomePage ? 'text-[#2C1E16]' : 'text-[#FAF6F0]'} block leading-none`}>
+          <div className="min-w-0">
+            <span className={`font-serif text-lg sm:text-xl font-semibold tracking-tight ${isHomePage ? 'text-[#2C1E16]' : 'text-[#FAF6F0]'} block leading-none truncate`}>
               La Letizia Café
             </span>
-            <span className={`text-[11px] uppercase tracking-[0.18em] ${isHomePage ? 'text-[#4A3525]/75' : 'text-[#FAF6F0]/70'} font-medium`}>
+            <span className={`text-[10px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.18em] ${isHomePage ? 'text-[#4A3525]/75' : 'text-[#FAF6F0]/70'} font-medium block`}>
               CAFE AND RESTRO
             </span>
           </div>

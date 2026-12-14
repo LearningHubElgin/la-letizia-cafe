@@ -108,15 +108,15 @@ export default function InteriorShowcase() {
     <section
       id="interior"
       data-scroll-reveal
-      className="editorial-section scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24"
+      className="editorial-section scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 lg:py-24"
     >
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-6 sm:mb-10">
         <div>
           <p className="editorial-kicker text-xs uppercase tracking-[0.2em] text-[#2C1E16] font-semibold mb-1.5">
             Cafe Interior &amp; Spaces
           </p>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#2C1E16]">
+          <h2 className="font-serif text-2xl sm:text-4xl font-bold text-[#2C1E16]">
             Step Inside La Letizia
           </h2>
           <p className="text-sm sm:text-base text-[#4A3525]/80 mt-2 max-w-2xl">
@@ -135,10 +135,10 @@ export default function InteriorShowcase() {
 
       {/* Featured HD Interior Spotlight + Editorial Summary */}
       {currentSpotlight && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch mb-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch mb-7 sm:mb-10">
           {/* HD Panorama Carousel */}
           <div
-            className="lg:col-span-7 relative rounded-3xl overflow-hidden bg-[#2C1E16] border border-[#B8860B]/20 shadow-[0_14px_38px_rgba(44,30,22,0.12)] aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[380px] group"
+            className="lg:col-span-7 relative rounded-2xl sm:rounded-3xl overflow-hidden bg-[#2C1E16] border border-[#B8860B]/20 shadow-[0_14px_38px_rgba(44,30,22,0.12)] aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[380px] group"
             onMouseEnter={() => setIsSpotlightPaused(true)}
             onMouseLeave={() => setIsSpotlightPaused(false)}
             onFocus={() => setIsSpotlightPaused(true)}
@@ -181,18 +181,18 @@ export default function InteriorShowcase() {
               </button>
             </div>
 
-            {/* Bottom Caption + Slide Controls */}
-            <div className="absolute bottom-0 inset-x-0 p-5 sm:p-6 z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <div key={currentSpotlight.id} className="interior-caption-enter max-w-md space-y-1">
-                <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#FAF6F0] leading-tight">
+            {/* Bottom Caption + Slide Controls (kept compact on mobile so photo remains clear) */}
+            <div className="absolute bottom-0 inset-x-0 p-3.5 sm:p-6 z-10 flex flex-row items-end justify-between gap-3">
+              <div key={currentSpotlight.id} className="interior-caption-enter min-w-0 max-w-md space-y-0.5 sm:space-y-1">
+                <h3 className="font-serif text-base sm:text-2xl font-bold text-[#FAF6F0] leading-tight truncate sm:whitespace-normal">
                   {currentSpotlight.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#FAF6F0]/85 leading-relaxed">
+                <p className="hidden sm:block text-xs sm:text-sm text-[#FAF6F0]/85 leading-relaxed">
                   {currentSpotlight.caption}
                 </p>
               </div>
 
-              <div className="flex items-center gap-2 self-start sm:self-end">
+              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={() =>
@@ -235,14 +235,14 @@ export default function InteriorShowcase() {
           </div>
 
           {/* Editorial Interior Highlights Card */}
-          <div className="lg:col-span-5 bg-[#F2EAE0] rounded-3xl border border-[#B8860B]/15 p-6 sm:p-8 flex flex-col justify-between gap-6 shadow-[0_6px_24px_rgba(44,30,22,0.05)]">
-            <div className="space-y-4">
+          <div className="lg:col-span-5 bg-[#F2EAE0] rounded-2xl sm:rounded-3xl border border-[#B8860B]/15 p-5 sm:p-8 flex flex-col justify-between gap-5 sm:gap-6 shadow-[0_6px_24px_rgba(44,30,22,0.05)]">
+            <div className="space-y-3 sm:space-y-4">
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#C86D51]">
                 <span>{INTERIOR_PHOTOS.length} Curated Views</span>
                 <span aria-hidden="true">•</span>
                 <span>5 Distinct Zones</span>
               </div>
-              <h3 className="font-serif text-2xl font-bold text-[#2C1E16] leading-snug">
+              <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#2C1E16] leading-snug">
                 Every Corner Crafted for Conversation
               </h3>
               <p className="text-sm text-[#4A3525]/85 leading-relaxed">
@@ -337,7 +337,7 @@ export default function InteriorShowcase() {
       {/* Crisp Interior Photo Grid (aspect-square cards keep 206px & HD shots sharp) */}
       <div
         key={selectedSpace}
-        className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5 sm:gap-4"
+        className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4"
       >
         {filteredPhotos.map((photo, index) => (
           <button

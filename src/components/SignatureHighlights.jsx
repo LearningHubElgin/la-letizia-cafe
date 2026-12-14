@@ -66,15 +66,15 @@ export default function SignatureHighlights({ featuredItems = [] }) {
     <section
       id="highlights"
       data-scroll-reveal
-      className="editorial-section scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24"
+      className="editorial-section scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 lg:py-24"
     >
       {/* Section Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-6 sm:mb-10">
         <div>
           <p className="editorial-kicker text-xs uppercase tracking-[0.2em] text-[#2C1E16] font-semibold mb-1.5">
             House Favorites
           </p>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#2C1E16]">
+          <h2 className="font-serif text-2xl sm:text-4xl font-bold text-[#2C1E16]">
             Signature Highlights
           </h2>
           <p className="text-sm text-[#4A3525]/80 mt-2 max-w-xl">
@@ -91,42 +91,42 @@ export default function SignatureHighlights({ featuredItems = [] }) {
         </Link>
       </div>
 
-      {/* Featured Menu Item Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      {/* Featured Menu Item Cards (compact horizontal cards on mobile, 16:9 cards on sm+) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
         {featuredItems.map((item, index) => {
           const available = item.isAvailable ?? item.available ?? true;
           return (
             <div
               key={item.id}
               style={{ '--signature-delay': `${index * 65}ms` }}
-              className="signature-card-enter group bg-[#F2EAE0] rounded-2xl border border-[#B8860B]/15 overflow-hidden shadow-[0_6px_20px_rgba(44,30,22,0.04)] hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(44,30,22,0.12)] hover:border-[#B8860B]/45 transition-[transform,box-shadow,border-color] duration-300 flex flex-col"
+              className="signature-card-enter group bg-[#F2EAE0] rounded-2xl border border-[#B8860B]/15 overflow-hidden shadow-[0_6px_20px_rgba(44,30,22,0.04)] hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(44,30,22,0.12)] hover:border-[#B8860B]/45 transition-[transform,box-shadow,border-color] duration-300 flex flex-row sm:flex-col"
             >
-              <div className="relative aspect-[16/9] overflow-hidden bg-[#F2EAE0]">
+              <div className="relative w-28 sm:w-full shrink-0 aspect-square sm:aspect-[16/9] overflow-hidden bg-[#F2EAE0]">
                 <MenuImage
                   src={item.image}
                   alt={item.name}
                   className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
                 />
                 {!available && (
-                  <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#FAF6F0]/85 text-[#2C1E16]">
+                  <span className="absolute top-2 right-2 sm:top-3 sm:right-3 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-[#FAF6F0]/85 text-[#2C1E16]">
                     Sold Out
                   </span>
                 )}
               </div>
-              <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+              <div className="p-3.5 sm:p-5 flex-1 min-w-0 flex flex-col justify-center sm:justify-between">
                 <div>
                   <div className="flex items-start justify-between gap-2">
-                    <div className="flex items-start gap-2 min-w-0">
+                    <div className="flex items-start gap-1.5 sm:gap-2 min-w-0">
                       <VegBadge isVeg={item.isVeg} className="mt-1 shrink-0" />
-                      <h3 className="font-serif text-base sm:text-lg font-semibold text-[#2C1E16] leading-snug">
+                      <h3 className="font-serif text-sm sm:text-lg font-semibold text-[#2C1E16] leading-snug">
                         {item.name}
                       </h3>
                     </div>
-                    <span className="font-semibold text-sm text-[#2C1E16] shrink-0">
+                    <span className="font-semibold text-xs sm:text-sm text-[#2C1E16] shrink-0">
                       {formatCurrency(item.price)}
                     </span>
                   </div>
-                  <p className="text-xs sm:text-sm text-[#4A3525]/85 mt-2 line-clamp-2 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#4A3525]/85 mt-1 sm:mt-2 line-clamp-2 leading-relaxed">
                     {item.description}
                   </p>
                 </div>
@@ -138,14 +138,14 @@ export default function SignatureHighlights({ featuredItems = [] }) {
 
       {/* Delicious Kitchen Photos Grid (8 Photos from gallery img/delicious) */}
       {DELICIOUS_HIGHLIGHTS.length > 0 && (
-        <div className="mt-12 sm:mt-14 pt-10 border-t border-[#B8860B]/15">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6 sm:mb-8">
+        <div className="mt-9 sm:mt-14 pt-8 sm:pt-10 border-t border-[#B8860B]/15">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-3 mb-5 sm:mb-8">
             <div className="space-y-1">
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#C86D51]">
                 <UtensilsCrossed className="w-3.5 h-3.5" />
                 <span>Fresh From The Kitchen</span>
               </div>
-              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#2C1E16]">
+              <h3 className="font-serif text-xl sm:text-3xl font-bold text-[#2C1E16]">
                 Chef&apos;s Delicious Selection
               </h3>
             </div>

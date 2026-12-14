@@ -87,15 +87,15 @@ export default function MocktailShowcase() {
     <section
       id="mocktails"
       data-scroll-reveal
-      className="editorial-section scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20 sm:pb-24"
+      className="editorial-section scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-12 sm:pt-6 sm:pb-20 lg:pb-24"
     >
       {/* Section Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-6 sm:mb-10">
         <div>
           <p className="editorial-kicker text-xs uppercase tracking-[0.2em] text-[#2C1E16] font-semibold mb-1.5">
             Mocktails &amp; Coolers
           </p>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#2C1E16]">
+          <h2 className="font-serif text-2xl sm:text-4xl font-bold text-[#2C1E16]">
             Crafted Mocktails &amp; Summer Sips
           </h2>
           <p className="text-sm sm:text-base text-[#4A3525]/80 mt-2 max-w-2xl">
@@ -115,13 +115,13 @@ export default function MocktailShowcase() {
       {/* Featured HD Mixology Spotlight */}
       {activeSpotlight && (
         <div
-          className="bg-[#2C1E16] text-[#FAF6F0] rounded-3xl border border-[#B8860B]/25 p-4 sm:p-6 lg:p-8 shadow-[0_18px_42px_rgba(44,30,22,0.16)] mb-8 sm:mb-10"
+          className="bg-[#2C1E16] text-[#FAF6F0] rounded-2xl sm:rounded-3xl border border-[#B8860B]/25 p-3.5 sm:p-6 lg:p-8 shadow-[0_18px_42px_rgba(44,30,22,0.16)] mb-6 sm:mb-10"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
           onFocus={() => setIsPaused(true)}
           onBlur={() => setIsPaused(false)}
         >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-center">
             {/* HD Square Poster Stage */}
             <div className="lg:col-span-5 relative aspect-square max-w-md w-full mx-auto rounded-2xl overflow-hidden bg-[#1A110B] border border-[#B8860B]/25 shadow-xl group">
               {featuredDrinks.map((drink, idx) => {
@@ -176,22 +176,22 @@ export default function MocktailShowcase() {
             </div>
 
             {/* Tasting Notes & Interactive Selector */}
-            <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
-              <div key={activeSpotlight.id} className="interior-caption-enter space-y-3">
+            <div className="lg:col-span-7 flex flex-col justify-between space-y-4 sm:space-y-6">
+              <div key={activeSpotlight.id} className="interior-caption-enter space-y-2 sm:space-y-3">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF6F0]/10 border border-[#B8860B]/35 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#F2EAE0]">
                   <Sparkles className="w-3 h-3 text-[#C86D51]" />
                   {activeSpotlight.tag}
                 </div>
-                <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#FAF6F0] leading-tight">
+                <h3 className="font-serif text-xl sm:text-3xl font-bold text-[#FAF6F0] leading-tight">
                   {activeSpotlight.title}
                 </h3>
-                <p className="text-sm sm:text-base text-[#FAF6F0]/80 leading-relaxed max-w-xl">
+                <p className="text-xs sm:text-base text-[#FAF6F0]/80 leading-relaxed max-w-xl">
                   {activeSpotlight.notes}
                 </p>
               </div>
 
               {/* Quick Switch Drink Pills */}
-              <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+              <div className="grid grid-cols-2 gap-2 sm:gap-3">
                 {featuredDrinks.map((drink, idx) => {
                   const isActive = idx === spotlightIndex;
                   return (
@@ -199,7 +199,7 @@ export default function MocktailShowcase() {
                       key={drink.id}
                       type="button"
                       onClick={() => setSpotlightIndex(idx)}
-                      className={`text-left px-3.5 py-3 rounded-xl border transition-all duration-200 cursor-pointer ${
+                      className={`text-left px-3 py-2.5 sm:px-3.5 sm:py-3 rounded-xl border transition-all duration-200 cursor-pointer ${
                         isActive
                           ? 'bg-[#FAF6F0] text-[#2C1E16] border-[#FAF6F0] shadow-md'
                           : 'bg-[#FAF6F0]/8 text-[#FAF6F0]/85 border-[#FAF6F0]/15 hover:bg-[#FAF6F0]/14 hover:border-[#B8860B]/45'

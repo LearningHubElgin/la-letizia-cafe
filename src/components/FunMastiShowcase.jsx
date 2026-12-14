@@ -115,24 +115,24 @@ export default function FunMastiShowcase() {
     <section
       id="fun-masti"
       data-scroll-reveal
-      className="editorial-section scroll-mt-24 bg-[#F2EAE0]/60 border-t border-[#B8860B]/10 py-16 sm:py-24 overflow-hidden"
+      className="editorial-section scroll-mt-24 bg-[#F2EAE0]/60 border-t border-[#B8860B]/10 py-12 sm:py-20 lg:py-24 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-6 sm:mb-10">
           <div>
             <p className="editorial-kicker text-xs uppercase tracking-[0.2em] text-[#2C1E16] font-semibold mb-1.5">
               Good Times &amp; Hangouts
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#2C1E16] flex items-center gap-2.5">
+            <h2 className="font-serif text-2xl sm:text-4xl font-bold text-[#2C1E16] flex items-center gap-2.5">
               <span>Fun &amp; Masti</span>
               <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#C86D51]/15 text-[#C86D51]">
                 <Flame className="w-4 h-4" />
               </span>
             </h2>
             <p className="text-sm sm:text-base text-[#4A3525]/80 mt-2 max-w-2xl">
-              After-college meet-ups, rooftop celebrations, foosball battles, sheesha
-              sessions, and late-night laughter with your squad.
+              After-college meet-ups, rooftop celebrations, foosball battles, and
+              late-night laughter with your squad.
             </p>
           </div>
 
@@ -167,7 +167,7 @@ export default function FunMastiShowcase() {
 
         {/* Main Auto-Sliding Showcase Card */}
         <div
-          className="bg-[#2C1E16] text-[#FAF6F0] rounded-3xl border border-[#B8860B]/30 overflow-hidden shadow-[0_20px_48px_rgba(44,30,22,0.16)] mb-8"
+          className="bg-[#2C1E16] text-[#FAF6F0] rounded-2xl sm:rounded-3xl border border-[#B8860B]/30 overflow-hidden shadow-[0_20px_48px_rgba(44,30,22,0.16)] mb-6 sm:mb-8"
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
           onFocus={() => setIsHovered(true)}
@@ -258,41 +258,41 @@ export default function FunMastiShowcase() {
             </div>
 
             {/* Right Story & Slide Selector Panel */}
-            <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6">
-              <div className="space-y-4">
-                <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-[0.16em] text-[#FAF6F0]/65">
+            <div className="lg:col-span-5 p-5 sm:p-8 flex flex-col justify-between gap-5 sm:gap-6">
+              <div className="space-y-3 sm:space-y-4">
+                <div className="flex items-center justify-between text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-[#FAF6F0]/65">
                   <span>Moment {String(activeIndex + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span>
                   <span className="text-[#C86D51]">Auto Sliding Gallery</span>
                 </div>
 
-                <div key={activeItem.id} className="interior-caption-enter space-y-2.5">
-                  <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#FAF6F0] leading-snug">
+                <div key={activeItem.id} className="interior-caption-enter space-y-1.5 sm:space-y-2.5">
+                  <h3 className="font-serif text-xl sm:text-3xl font-bold text-[#FAF6F0] leading-snug">
                     {activeItem.title}
                   </h3>
-                  <p className="text-sm sm:text-base text-[#FAF6F0]/80 leading-relaxed">
+                  <p className="text-xs sm:text-base text-[#FAF6F0]/80 leading-relaxed">
                     {activeItem.caption}
                   </p>
                 </div>
 
                 {/* Slide Indicator Dots */}
-                <div className="flex flex-wrap items-center gap-1.5 pt-2">
+                <div className="flex flex-wrap items-center gap-1.5 pt-1 sm:pt-2">
                   {FUN_MASTI_ITEMS.map((item, idx) => (
                     <button
                       key={item.id}
                       type="button"
                       onClick={() => setActiveIndex(idx)}
                       aria-label={`Go to ${item.title}`}
-                      className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                      className={`h-1.5 sm:h-2 rounded-full transition-all duration-300 cursor-pointer ${
                         idx === activeIndex
-                          ? 'w-7 bg-[#C86D51]'
-                          : 'w-2 bg-[#FAF6F0]/30 hover:bg-[#FAF6F0]/65'
+                          ? 'w-5 sm:w-7 bg-[#C86D51]'
+                          : 'w-1.5 sm:w-2 bg-[#FAF6F0]/30 hover:bg-[#FAF6F0]/65'
                       }`}
                     />
                   ))}
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[#FAF6F0]/15">
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-3 sm:pt-4 border-t border-[#FAF6F0]/15">
                 <Link
                   to="/reserve"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#C86D51] hover:bg-[#B8860B] text-[#2C1E16] font-semibold text-xs sm:text-sm transition-colors"
@@ -332,7 +332,7 @@ export default function FunMastiShowcase() {
                 type="button"
                 onClick={() => openLightbox(realIdx)}
                 aria-label={`View ${item.title}`}
-                className={`group relative w-36 sm:w-44 md:w-48 aspect-square rounded-2xl overflow-hidden shrink-0 border transition-all duration-300 text-left cursor-pointer bg-[#1A110B] ${
+                className={`group relative w-32 sm:w-44 md:w-48 aspect-square rounded-2xl overflow-hidden shrink-0 border transition-all duration-300 text-left cursor-pointer bg-[#1A110B] ${
                   isSelected
                     ? 'border-[#C86D51] ring-2 ring-[#C86D51]/40 shadow-lg'
                     : 'border-[#B8860B]/20 hover:border-[#B8860B]/65 hover:-translate-y-1 shadow-sm'
