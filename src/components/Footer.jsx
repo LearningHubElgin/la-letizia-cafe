@@ -199,7 +199,7 @@ export default function Footer() {
         </div>
 
         <div className="pt-4 sm:pt-8 flex flex-col sm:flex-row items-center justify-between gap-1 sm:gap-4 text-center sm:text-left text-[11px] sm:text-xs text-[#2C1E16]/70">
-          <p>© {new Date().getFullYear()} La Letizia Café. Crafted with warmth.</p>
+          <p>© {new Date().getFullYear()} Prajapati Tracom Pvt. Ltd. • La Letizia Café. All rights reserved.</p>
           <p>Artisanal Coffeehouse &amp; Restro Lounge</p>
         </div>
       </div>
