@@ -10,6 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import { INTERIOR_PHOTOS, INTERIOR_SPACES } from '../data/interiorData';
+import PhotoContactBadge from './PhotoContactBadge';
 
 export default function InteriorShowcase() {
   const spotlightPhotos = useMemo(
@@ -121,7 +122,7 @@ export default function InteriorShowcase() {
           </h2>
           <p className="text-sm sm:text-base text-[#4A3525]/80 mt-2 max-w-2xl">
             From our emerald-lit glasshouse and vine-draped rooftop pergola to velvet
-            dining rooms, billiards lounge, and the floral neon wall.
+            dining rooms and our foosball lounge.
           </p>
         </div>
         <Link
@@ -135,7 +136,7 @@ export default function InteriorShowcase() {
 
       {/* Featured HD Interior Spotlight + Editorial Summary */}
       {currentSpotlight && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch mb-7 sm:mb-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch mb-0 sm:mb-10">
           {/* HD Panorama Carousel */}
           <div
             className="lg:col-span-7 relative rounded-2xl sm:rounded-3xl overflow-hidden bg-[#2C1E16] border border-[#B8860B]/20 shadow-[0_14px_38px_rgba(44,30,22,0.12)] aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[380px] group"
@@ -240,7 +241,7 @@ export default function InteriorShowcase() {
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#C86D51]">
                 <span>{INTERIOR_PHOTOS.length} Curated Views</span>
                 <span aria-hidden="true">•</span>
-                <span>5 Distinct Zones</span>
+                <span>4 Distinct Zones</span>
               </div>
               <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#2C1E16] leading-snug">
                 Every Corner Crafted for Conversation
@@ -248,20 +249,25 @@ export default function InteriorShowcase() {
               <p className="text-sm text-[#4A3525]/85 leading-relaxed">
                 Whether you prefer sunlit glasshouse tables for afternoon coffee, cushioned
                 rooftop cabanas under the open sky, or indoor velvet booths beside our
-                billiards and foosball lounge, find a corner that fits your mood.
+                foosball lounge, find a corner that fits your mood.
               </p>
 
               <div className="grid grid-cols-2 gap-2.5 pt-1">
                 {[
                   { label: 'Emerald Glasshouse', space: 'Glasshouse' },
                   { label: 'Rooftop Pergola', space: 'Rooftop' },
-                  { label: 'Billiards & Foosball', space: 'Games & Screening' },
-                  { label: 'Floral Neon Wall', space: 'Outdoor & Photo' },
+                  { label: 'Foosball & Booths', space: 'Games & Screening' },
+                  { label: 'Chandelier Lounge', space: 'Indoor Lounge' },
                 ].map((zone) => (
                   <button
                     key={zone.label}
                     type="button"
-                    onClick={() => setSelectedSpace(zone.space)}
+                    onClick={() => {
+                      setSelectedSpace(zone.space);
+                      if (window.innerWidth < 640) {
+                        setLightboxIndex(0);
+                      }
+                    }}
                     className={`text-left px-3.5 py-2.5 rounded-xl border text-xs font-semibold transition-all duration-200 cursor-pointer ${
                       selectedSpace === zone.space
                         ? 'bg-[#2C1E16] text-[#FAF6F0] border-[#2C1E16] shadow-sm'
@@ -295,8 +301,8 @@ export default function InteriorShowcase() {
         </div>
       )}
 
-      {/* Filter Bar for All 12 Interior Photos */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+      {/* Filter Bar for Interior Photos (visible on tablet & desktop, hidden on mobile) */}
+      <div className="hidden sm:flex sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div
           className="menu-category-tabs pb-1"
           role="tablist"
@@ -334,10 +340,10 @@ export default function InteriorShowcase() {
         </span>
       </div>
 
-      {/* Crisp Interior Photo Grid (aspect-square cards keep 206px & HD shots sharp) */}
+      {/* Crisp Interior Photo Grid (visible on tablet & desktop, hidden on mobile) */}
       <div
         key={selectedSpace}
-        className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4"
+        className="hidden sm:grid sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4"
       >
         {filteredPhotos.map((photo, index) => (
           <button
@@ -446,9 +452,12 @@ export default function InteriorShowcase() {
                     {activeLightboxItem.caption}
                   </p>
                 </div>
-                <span className="text-xs font-semibold text-[#4A3525]/70 shrink-0">
-                  {lightboxIndex + 1} / {filteredPhotos.length}
-                </span>
+                <div className="flex items-center justify-between sm:flex-col sm:items-end gap-2 shrink-0">
+                  <PhotoContactBadge />
+                  <span className="text-xs font-semibold text-[#4A3525]/70">
+                    {lightboxIndex + 1} / {filteredPhotos.length}
+                  </span>
+                </div>
               </div>
             </div>
           </div>,

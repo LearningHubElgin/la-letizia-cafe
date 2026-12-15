@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { GALLERY_CATEGORIES, GALLERY_SECTIONS, GALLERY_ITEMS } from '../../data/galleryData';
+import PhotoContactBadge from '../../components/PhotoContactBadge';
 
 export default function GalleryPage() {
   const [selectedCategory, setSelectedCategory] = useState('All');
@@ -224,7 +225,7 @@ export default function GalleryPage() {
             aria-label={activeItem.title}
           >
             <div
-              className="gallery-lightbox-panel relative max-w-5xl w-full flex items-center justify-center"
+              className="gallery-lightbox-panel relative max-w-5xl w-full flex flex-col items-center justify-center gap-3"
               onClick={(e) => e.stopPropagation()}
             >
               <button
@@ -251,7 +252,7 @@ export default function GalleryPage() {
                   alt={activeItem.title}
                   decoding="async"
                   onError={() => handleImageError(activeItem.id)}
-                  className="max-h-[85vh] max-w-full w-auto h-auto object-contain block"
+                  className="max-h-[78vh] max-w-full w-auto h-auto object-contain block rounded-2xl"
                 />
               </div>
 
@@ -263,6 +264,10 @@ export default function GalleryPage() {
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
+
+              <div className="flex flex-wrap items-center justify-center gap-2.5 z-20">
+                <PhotoContactBadge variant="floating" />
+              </div>
             </div>
           </div>
         )}

@@ -185,11 +185,6 @@ export default function HomePage() {
               Crafted Coffee, Fresh Viennoiserie &amp; Warm Moments
             </p>
 
-            <p className="text-sm sm:text-lg text-[#FAF6F0]/85 leading-relaxed max-w-xl">
-              Step into {CAFE_INFO.name}—where artisanal cold coffees and charcoal-grilled
-              kebabs meet rooftop cabanas, open mic nights, and unhurried conversation.
-            </p>
-
             {/* CTAs */}
             <div className="hero-actions flex flex-wrap items-center gap-3 pt-1 sm:pt-2">
               <Link

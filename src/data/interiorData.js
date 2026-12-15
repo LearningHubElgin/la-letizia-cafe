@@ -1,6 +1,6 @@
 /**
  * Curated Interior & Spaces Data for HomePage (`#interior`)
- * Imports all 12 unique photos from `gallery img/enterior/`, using the
+ * Imports 6 curated photos from `gallery img/enterior/`, using the
  * high-resolution (1512x1006) originals from `gallery img/enviroment/` where
  * available and the unique square shots directly from `gallery img/enterior/`.
  */
@@ -29,7 +29,6 @@ export const INTERIOR_SPACES = [
   'Rooftop',
   'Indoor Lounge',
   'Games & Screening',
-  'Outdoor & Photo',
 ];
 
 export const INTERIOR_PHOTOS = [
@@ -70,15 +69,6 @@ export const INTERIOR_PHOTOS = [
     featured: true,
   },
   {
-    id: 'int-storefront-patio',
-    title: 'Storefront & Outdoor Patio',
-    space: 'Outdoor & Photo',
-    caption: 'Palm-lined entrance & open patio tables welcoming guests at Ballygunge.',
-    imageUrl: findImage(enteriorModules, '474526914_'),
-    isHd: false,
-    featured: false,
-  },
-  {
     id: 'int-chandelier-hall',
     title: 'Golden Ring Chandelier Hall',
     space: 'Indoor Lounge',
@@ -93,51 +83,6 @@ export const INTERIOR_PHOTOS = [
     space: 'Indoor Lounge',
     caption: 'Hanging greenery & warm ribbed lighting across intimate group tables.',
     imageUrl: findImage(enteriorModules, '474766244_'),
-    isHd: false,
-    featured: false,
-  },
-  {
-    id: 'int-match-screening',
-    title: 'Match Screening & Lounge',
-    space: 'Games & Screening',
-    caption: 'Large-screen live screening wall paired with plush lounge seating.',
-    imageUrl: findImage(enteriorModules, '474495175_'),
-    isHd: false,
-    featured: false,
-  },
-  {
-    id: 'int-pool-billiards',
-    title: 'Pool & Billiards Corner',
-    space: 'Games & Screening',
-    caption: 'Dedicated billiards zone for unhurried late-night games with friends.',
-    imageUrl: findImage(enteriorModules, '474738412_'),
-    isHd: false,
-    featured: false,
-  },
-  {
-    id: 'int-floral-neon',
-    title: '@La Letizia Floral Neon Wall',
-    space: 'Outdoor & Photo',
-    caption: 'Signature glowing neon emblem framed by a lush pastel rose backdrop.',
-    imageUrl: findImage(enteriorModules, '474321610_'),
-    isHd: false,
-    featured: false,
-  },
-  {
-    id: 'int-celebration-arch',
-    title: 'Celebration & Party Arch',
-    space: 'Indoor Lounge',
-    caption: 'Warm Edison pendant glow & festive decor ready for group celebrations.',
-    imageUrl: findImage(enteriorModules, '474534536_'),
-    isHd: false,
-    featured: false,
-  },
-  {
-    id: 'int-lantern-evening',
-    title: 'Lantern-Lit Evening Mood',
-    space: 'Indoor Lounge',
-    caption: 'Warm floating lanterns & fairy lights casting an intimate dinner glow.',
-    imageUrl: findImage(enteriorModules, '474708612_'),
     isHd: false,
     featured: false,
   },

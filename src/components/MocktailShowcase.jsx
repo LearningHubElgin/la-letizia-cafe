@@ -11,6 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { MOCKTAIL_ITEMS } from '../data/mocktailData';
+import PhotoContactBadge from './PhotoContactBadge';
 
 export default function MocktailShowcase() {
   const featuredDrinks = useMemo(
@@ -361,7 +362,7 @@ export default function MocktailShowcase() {
                 <p className="text-xs sm:text-sm text-[#4A3525]/85 leading-relaxed">
                   {activeLightboxDrink.notes}
                 </p>
-                <div className="pt-1">
+                <div className="pt-1 flex flex-wrap items-center gap-2.5">
                   <Link
                     to="/menu"
                     onClick={closeLightbox}
@@ -370,6 +371,7 @@ export default function MocktailShowcase() {
                     View Drinks in Menu
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
+                  <PhotoContactBadge />
                 </div>
               </div>
             </div>

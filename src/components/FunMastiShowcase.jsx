@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { FUN_MASTI_ITEMS } from '../data/funMastiData';
+import PhotoContactBadge from './PhotoContactBadge';
 
 const AUTO_SLIDE_MS = 3800;
 
@@ -429,9 +430,12 @@ export default function FunMastiShowcase() {
                     {lightboxItem.caption}
                   </p>
                 </div>
-                <span className="text-xs font-semibold text-[#4A3525]/70 shrink-0">
-                  {lightboxIndex + 1} / {total}
-                </span>
+                <div className="flex items-center justify-between sm:flex-col sm:items-end gap-2 shrink-0">
+                  <PhotoContactBadge />
+                  <span className="text-xs font-semibold text-[#4A3525]/70">
+                    {lightboxIndex + 1} / {total}
+                  </span>
+                </div>
               </div>
             </div>
           </div>,

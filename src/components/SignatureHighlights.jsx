@@ -13,6 +13,7 @@ import { formatCurrency } from '../utils/formatters';
 import { DELICIOUS_HIGHLIGHTS } from '../data/deliciousData';
 import MenuImage from './MenuImage';
 import VegBadge from './VegBadge';
+import PhotoContactBadge from './PhotoContactBadge';
 
 export default function SignatureHighlights({ featuredItems = [] }) {
   const [lightboxIndex, setLightboxIndex] = useState(null);
@@ -266,7 +267,7 @@ export default function SignatureHighlights({ featuredItems = [] }) {
                 <p className="text-xs sm:text-sm text-[#4A3525]/85 leading-relaxed">
                   {activeDish.caption}
                 </p>
-                <div className="pt-1">
+                <div className="pt-1 flex flex-wrap items-center gap-2.5">
                   <Link
                     to="/menu"
                     onClick={closeLightbox}
@@ -275,6 +276,7 @@ export default function SignatureHighlights({ featuredItems = [] }) {
                     Order / View in Menu
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
+                  <PhotoContactBadge />
                 </div>
               </div>
             </div>
