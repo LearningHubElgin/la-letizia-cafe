@@ -1,6 +1,6 @@
 /**
  * Curated Fun, Masti & Late-Night Vibes Data for HomePage (`#fun-masti`)
- * Imports all 15 high-resolution photos from `gallery img/enviroment/`.
+ * Curated photos imported from `gallery img/enviroment/`.
  */
 
 const enviromentModules = import.meta.glob(
@@ -65,20 +65,6 @@ export const FUN_MASTI_ITEMS = [
     mood: 'Games & Masti',
     caption: 'Geometric gold-lit walls framing lively table games and chill corners.',
     imageUrl: findEnvImage('473377796_'),
-  },
-  {
-    id: 'fm-rooftop-cabana',
-    title: 'Sunlit Rooftop Cabana',
-    mood: 'Rooftop Vibes',
-    caption: 'Cushioned circular daybeds surrounded by cascading green vines.',
-    imageUrl: findEnvImage('473624884_'),
-  },
-  {
-    id: 'fm-vine-pergola',
-    title: 'Lush Vine Pergola',
-    mood: 'Rooftop Vibes',
-    caption: 'Open-air canopy seating perfect for breezy afternoon catch-ups.',
-    imageUrl: findEnvImage('473631040_'),
   },
   {
     id: 'fm-emerald-glasshouse',

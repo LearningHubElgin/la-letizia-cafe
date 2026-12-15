@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
+import WhatsAppFloat from './WhatsAppFloat';
 
 const REVEAL_SELECTOR = '[data-scroll-reveal]';
 
@@ -92,6 +93,7 @@ export default function CustomerLayout() {
         <Outlet />
       </main>
       <Footer />
+      <WhatsAppFloat />
     </div>
   );
 }

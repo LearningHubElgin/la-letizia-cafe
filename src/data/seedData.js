@@ -6,10 +6,10 @@ export {
 } from './menuData';
 
 export const TIME_SLOTS = [
-  { id: 'Morning', label: 'Morning', hours: '11:00 AM – 1:00 PM' },
-  { id: 'Brunch', label: 'Afternoon', hours: '1:00 PM – 4:30 PM' },
+  { id: 'Morning', label: 'Midday', hours: '12:00 PM – 2:00 PM' },
+  { id: 'Brunch', label: 'Afternoon', hours: '2:00 PM – 5:00 PM' },
   { id: 'Afternoon', label: 'Evening', hours: '5:00 PM – 8:30 PM' },
-  { id: 'Evening', label: 'Late Night', hours: '9:00 PM – 2:00 AM' },
+  { id: 'Evening', label: 'Late Night', hours: '9:00 PM – 5:00 AM' },
 ];
 
 export const SEATING_ZONES = [

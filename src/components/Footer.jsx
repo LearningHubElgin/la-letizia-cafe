@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { MapPin, Phone, Clock, Mail, Instagram, Facebook, Send, Navigation } from 'lucide-react';
 import { useCafe } from '../context/CafeContext';
 import { CAFE_INFO } from '../data/cafeInfo';
+import { WhatsAppIcon } from './WhatsAppFloat';
 
 export default function Footer() {
   const { addToast } = useCafe();
@@ -12,10 +13,48 @@ export default function Footer() {
     e.preventDefault();
     if (!email.trim()) return;
     addToast(
-      'Thanks for your interest in La Letizia Cafe & Restro updates. Call +918478052003 for current menu and event details.'
+      `Thanks for your interest in La Letizia Cafe & Restro updates. Call ${CAFE_INFO.phone} for current menu and event details.`
     );
     setEmail('');
   };
+
+  const renderSocialLinks = (buttonSizeClass) => (
+    <>
+      <a
+        href={CAFE_INFO.instagramUrl || '#instagram'}
+        target={CAFE_INFO.instagramUrl ? '_blank' : undefined}
+        rel={CAFE_INFO.instagramUrl ? 'noopener noreferrer' : undefined}
+        onClick={(e) => {
+          if (!CAFE_INFO.instagramUrl) {
+            e.preventDefault();
+            addToast('Follow @laletiziacafe on Instagram', 'info');
+          }
+        }}
+        className={`${buttonSizeClass} rounded-full bg-[#F2EAE0]/80 hover:bg-[#C86D51] flex items-center justify-center transition-colors`}
+        aria-label="Instagram"
+      >
+        <Instagram className="w-4 h-4" />
+      </a>
+      <a
+        href={CAFE_INFO.facebookUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`${buttonSizeClass} rounded-full bg-[#F2EAE0]/80 hover:bg-[#C86D51] flex items-center justify-center transition-colors`}
+        aria-label="Facebook"
+      >
+        <Facebook className="w-4 h-4" />
+      </a>
+      <a
+        href={CAFE_INFO.whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`${buttonSizeClass} rounded-full bg-[#F2EAE0]/80 hover:bg-[#25D366] hover:text-white flex items-center justify-center transition-colors`}
+        aria-label="WhatsApp"
+      >
+        <WhatsAppIcon className="w-4 h-4" />
+      </a>
+    </>
+  );
 
   return (
     <footer className="bg-[#FAF6F0] text-[#2C1E16] pt-7 sm:pt-14 lg:pt-16 pb-5 sm:pb-10 border-t border-[#B8860B]/20">
@@ -37,56 +76,14 @@ export default function Footer() {
                 </span>
               </div>
               <div className="flex items-center gap-1.5 lg:hidden shrink-0">
-                <a
-                  href="#instagram"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    addToast('Follow @laletiziacafe on Instagram', 'info');
-                  }}
-                  className="w-8 h-8 rounded-full bg-[#F2EAE0]/80 hover:bg-[#C86D51] flex items-center justify-center transition-colors"
-                  aria-label="Instagram"
-                >
-                  <Instagram className="w-4 h-4" />
-                </a>
-                <a
-                  href="#facebook"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    addToast('Connect with La Letizia Café on Facebook', 'info');
-                  }}
-                  className="w-8 h-8 rounded-full bg-[#F2EAE0]/80 hover:bg-[#C86D51] flex items-center justify-center transition-colors"
-                  aria-label="Facebook"
-                >
-                  <Facebook className="w-4 h-4" />
-                </a>
+                {renderSocialLinks('w-8 h-8')}
               </div>
             </div>
             <p className="text-xs sm:text-sm text-[#2C1E16]/75 leading-snug sm:leading-relaxed">
               Artisanal coffeehouse, multi-cuisine kitchen &amp; rooftop lounge in Ballygunge, Kolkata.
             </p>
             <div className="hidden lg:flex items-center gap-3 pt-1">
-              <a
-                href="#instagram"
-                onClick={(e) => {
-                  e.preventDefault();
-                  addToast('Follow @laletiziacafe on Instagram', 'info');
-                }}
-                className="w-9 h-9 rounded-full bg-[#F2EAE0]/70 hover:bg-[#C86D51] flex items-center justify-center transition-colors"
-                aria-label="Instagram"
-              >
-                <Instagram className="w-4 h-4" />
-              </a>
-              <a
-                href="#facebook"
-                onClick={(e) => {
-                  e.preventDefault();
-                  addToast('Connect with La Letizia Café on Facebook', 'info');
-                }}
-                className="w-9 h-9 rounded-full bg-[#F2EAE0]/70 hover:bg-[#C86D51] flex items-center justify-center transition-colors"
-                aria-label="Facebook"
-              >
-                <Facebook className="w-4 h-4" />
-              </a>
+              {renderSocialLinks('w-9 h-9')}
             </div>
           </div>
 
@@ -116,7 +113,12 @@ export default function Footer() {
               <li className="flex flex-wrap items-center justify-between gap-2 sm:block sm:space-y-2">
                 <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
                   <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#2C1E16] shrink-0" />
-                  <span className="truncate">{CAFE_INFO.email}</span>
+                  <a
+                    href={`mailto:${CAFE_INFO.email}`}
+                    className="truncate hover:text-[#C86D51] transition-colors"
+                  >
+                    {CAFE_INFO.email}
+                  </a>
                 </div>
                 <div className="sm:pt-0.5">
                   <a

@@ -19,6 +19,7 @@ import SignatureHighlights from '../../components/SignatureHighlights';
 import MocktailShowcase from '../../components/MocktailShowcase';
 import InteriorShowcase from '../../components/InteriorShowcase';
 import FunMastiShowcase from '../../components/FunMastiShowcase';
+import { WhatsAppIcon } from '../../components/WhatsAppFloat';
 
 const HERO_VIDEO_DURATION_MS = 30000;
 const HERO_PHOTO_DURATION_MS = 10000;
@@ -401,6 +402,15 @@ export default function HomePage() {
                 >
                   <Phone className="w-4 h-4 text-[#2C1E16]" />
                   Call Café
+                </a>
+                <a
+                  href={CAFE_INFO.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full bg-[#25D366] hover:bg-[#1EBE5B] text-white text-xs sm:text-sm font-semibold transition-colors"
+                >
+                  <WhatsAppIcon className="w-4 h-4" />
+                  WhatsApp
                 </a>
               </div>
             </div>

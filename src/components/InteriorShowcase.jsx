@@ -121,8 +121,8 @@ export default function InteriorShowcase() {
             Step Inside La Letizia
           </h2>
           <p className="text-sm sm:text-base text-[#4A3525]/80 mt-2 max-w-2xl">
-            From our emerald-lit glasshouse and vine-draped rooftop pergola to velvet
-            dining rooms and our foosball lounge.
+            From our emerald-lit glasshouse and sunlit conservatory to cozy
+            velvet and botanical indoor dining.
           </p>
         </div>
         <Link
@@ -241,23 +241,21 @@ export default function InteriorShowcase() {
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#C86D51]">
                 <span>{INTERIOR_PHOTOS.length} Curated Views</span>
                 <span aria-hidden="true">•</span>
-                <span>4 Distinct Zones</span>
+                <span>2 Distinct Zones</span>
               </div>
               <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#2C1E16] leading-snug">
                 Every Corner Crafted for Conversation
               </h3>
               <p className="text-sm text-[#4A3525]/85 leading-relaxed">
-                Whether you prefer sunlit glasshouse tables for afternoon coffee, cushioned
-                rooftop cabanas under the open sky, or indoor velvet booths beside our
-                foosball lounge, find a corner that fits your mood.
+                Whether you prefer sunlit glasshouse tables for afternoon coffee, emerald
+                night views after dusk, or cozy velvet &amp; botanical indoor booths, find a
+                corner that fits your mood.
               </p>
 
               <div className="grid grid-cols-2 gap-2.5 pt-1">
                 {[
-                  { label: 'Emerald Glasshouse', space: 'Glasshouse' },
-                  { label: 'Rooftop Pergola', space: 'Rooftop' },
-                  { label: 'Foosball & Booths', space: 'Games & Screening' },
-                  { label: 'Chandelier Lounge', space: 'Indoor Lounge' },
+                  { label: 'Glasshouse Conservatory', space: 'Glasshouse' },
+                  { label: 'Indoor Lounge', space: 'Indoor Lounge' },
                 ].map((zone) => (
                   <button
                     key={zone.label}
@@ -343,7 +341,7 @@ export default function InteriorShowcase() {
       {/* Crisp Interior Photo Grid (visible on tablet & desktop, hidden on mobile) */}
       <div
         key={selectedSpace}
-        className="hidden sm:grid sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4"
+        className="hidden sm:grid sm:grid-cols-3 gap-4 max-w-4xl"
       >
         {filteredPhotos.map((photo, index) => (
           <button

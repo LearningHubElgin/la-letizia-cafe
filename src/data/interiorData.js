@@ -1,6 +1,6 @@
 /**
  * Curated Interior & Spaces Data for HomePage (`#interior`)
- * Imports 6 curated photos from `gallery img/enterior/`, using the
+ * Imports 3 curated photos from `gallery img/enterior/`, using the
  * high-resolution (1512x1006) originals from `gallery img/enviroment/` where
  * available and the unique square shots directly from `gallery img/enterior/`.
  */
@@ -26,9 +26,7 @@ function findImage(modules, prefix) {
 export const INTERIOR_SPACES = [
   'All Spaces',
   'Glasshouse',
-  'Rooftop',
   'Indoor Lounge',
-  'Games & Screening',
 ];
 
 export const INTERIOR_PHOTOS = [
@@ -49,33 +47,6 @@ export const INTERIOR_PHOTOS = [
     imageUrl: findImage(enviromentModules, '473582917_'),
     isHd: true,
     featured: true,
-  },
-  {
-    id: 'int-rooftop-canopy',
-    title: 'Rooftop Greenery Canopy',
-    space: 'Rooftop',
-    caption: 'Breezy open-air pergola draped in cascading vines & cushioned seating.',
-    imageUrl: findImage(enviromentModules, '473631040_'),
-    isHd: true,
-    featured: true,
-  },
-  {
-    id: 'int-honeycomb-foosball',
-    title: 'Honeycomb Booths & Foosball',
-    space: 'Games & Screening',
-    caption: 'Geometric honeycomb ceiling above cozy window booths & foosball table.',
-    imageUrl: findImage(enviromentModules, '473377796_'),
-    isHd: true,
-    featured: true,
-  },
-  {
-    id: 'int-chandelier-hall',
-    title: 'Golden Ring Chandelier Hall',
-    space: 'Indoor Lounge',
-    caption: 'Sculptural golden halo lighting over crimson & teal velvet armchairs.',
-    imageUrl: findImage(enteriorModules, '474464090_'),
-    isHd: false,
-    featured: false,
   },
   {
     id: 'int-botanical-dining',

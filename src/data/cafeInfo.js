@@ -5,12 +5,17 @@ export const CAFE_INFO = {
   name: 'La Letizia Cafe & Restro',
   address: FULL_ADDRESS,
   shortAddress: '70, Beckbagan Row, Opp. Quest Mall Gate 5, Ballygunge, Kolkata',
-  phone: '+918478052003',
-  phoneHref: 'tel:+918478052003',
+  phone: '+91 97481 35155',
+  phoneHref: 'tel:+919748135155',
   photoContactPhone: '9748135155',
   photoContactHref: 'tel:+919748135155',
-  email: 'bonjour@laletiziacafe.com',
-  hours: 'Daily: 11:00 AM – 2:00 AM',
+  email: 'Laletiziacafeandrestro@gmail.com',
+  hours: 'Daily: 12:00 PM – 5:00 AM',
+  facebookUrl: 'https://www.facebook.com/rustic.roots.in',
+  instagramUrl: 'https://www.instagram.com/laletizia.ccu?cnvx=MTBybzJrNjJrOGp3Yg==',
+  whatsappUrl: `https://wa.me/919748135155?text=${encodeURIComponent(
+    'Hello La Letizia Cafe & Restro, I would like to connect with you.'
+  )}`,
   directionsUrl: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
     FULL_ADDRESS
   )}`,
