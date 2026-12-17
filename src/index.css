@@ -1200,18 +1200,94 @@
     var(--signature-delay, 0ms) both;
 }
 
-.mocktail-spotlight-img.is-active {
-  animation: interiorSpotlightZoom 6000ms cubic-bezier(0.22, 1, 0.36, 1) both;
+@keyframes cafeOrbDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.45;
+  }
+  33% {
+    transform: translate3d(24px, -18px, 0) scale(1.08);
+    opacity: 0.65;
+  }
+  66% {
+    transform: translate3d(-18px, 16px, 0) scale(0.95);
+    opacity: 0.52;
+  }
 }
 
-#mocktails .mocktail-card-enter {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
+@keyframes cafeAmbientGradient {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
 }
 
-#mocktails.is-revealed .mocktail-card-enter {
-  animation: interiorCardEnter 480ms cubic-bezier(0.22, 1, 0.36, 1)
-    var(--mocktail-delay, 0ms) both;
+.cafe-ambient-wash {
+  background: linear-gradient(
+    125deg,
+    rgb(250 246 240) 0%,
+    rgb(245 234 221) 35%,
+    rgb(242 234 224) 68%,
+    rgb(249 241 232) 100%
+  );
+  background-size: 220% 220%;
+  animation: cafeAmbientGradient 18s ease-in-out infinite;
+}
+
+.cafe-orb-terracotta {
+  background: radial-gradient(circle, rgb(200 109 81 / 22%) 0%, transparent 70%);
+  animation: cafeOrbDrift 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.cafe-orb-gold {
+  background: radial-gradient(circle, rgb(184 134 11 / 18%) 0%, transparent 70%);
+  animation: cafeOrbDrift 18s ease-in-out infinite reverse;
+  will-change: transform, opacity;
+}
+
+.cafe-orb-teal {
+  background: radial-gradient(circle, rgb(32 126 118 / 14%) 0%, transparent 70%);
+  animation: cafeOrbDrift 16s ease-in-out 2s infinite;
+  will-change: transform, opacity;
+}
+
+.espresso-spotlight-surface {
+  background: linear-gradient(
+    135deg,
+    #251811 0%,
+    #311F16 42%,
+    #231712 72%,
+    #2E1D15 100%
+  );
+  background-size: 220% 220%;
+  animation: cafeAmbientGradient 14s ease-in-out infinite;
+}
+
+.aesthetic-photo-card {
+  position: relative;
+}
+
+.aesthetic-photo-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgb(255 255 255 / 14%) 48%,
+    transparent 74%
+  );
+  transform: translateX(-115%);
+  transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.aesthetic-photo-card:hover::after {
+  transform: translateX(115%);
 }
 
 @keyframes funMastiProgress {
@@ -1297,9 +1373,12 @@
   .interior-card-enter,
   #highlights .signature-card-enter,
   #highlights.is-revealed .signature-card-enter,
-  .mocktail-spotlight-img.is-active,
-  #mocktails .mocktail-card-enter,
-  #mocktails.is-revealed .mocktail-card-enter,
+  .cafe-ambient-wash,
+  .cafe-orb-terracotta,
+  .cafe-orb-gold,
+  .cafe-orb-teal,
+  .espresso-spotlight-surface,
+  .aesthetic-photo-card::after,
   .fun-masti-progress,
   .fun-masti-marquee-track {
     animation: none !important;
@@ -1313,8 +1392,7 @@
     mask-image: none;
   }
 
-  #highlights .signature-card-enter,
-  #mocktails .mocktail-card-enter {
+  #highlights .signature-card-enter {
     opacity: 1;
   }
 

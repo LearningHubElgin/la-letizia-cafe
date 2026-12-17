@@ -31,8 +31,6 @@ export const GALLERY_SECTIONS = [
 
 // Existing filename -> metadata mappings for root-level images in `gallery img/`
 const ROOT_FILE_CATEGORY_MAP = {
-  '473624884_1108739094245223_2424659409046063854_n.jpg': 'Moment and Environment',
-  '473631040_1108739194245213_3243572379165378006_n.jpg': 'Moment and Environment',
   '472878156_18053599430302432_3152051127191105979_n.jpg': 'Moment and Environment',
   '473582917_1108739244245208_3917173614259192883_n.jpg': 'Moment and Environment',
   '473589607_1108739117578554_4648928340667167994_n.jpg': 'Moment and Environment',
@@ -104,6 +102,7 @@ export const GALLERY_ITEMS = Object.entries(galleryModules)
     return priorityDiff !== 0 ? priorityDiff : a.localeCompare(b);
   })
   .reduce((acc, [filePath, imageUrl], index) => {
+    if (filePath.toLowerCase().includes('/menu/')) return acc;
     const fileName = filePath.split('/').pop() || `photo-${index + 1}`;
     const canonicalName = fileName.replace(/\s*\(\d+\)(?=\.[^.]+$)/, '');
     if (seenFiles.has(canonicalName)) return acc;

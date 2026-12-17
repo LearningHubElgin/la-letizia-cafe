@@ -150,8 +150,8 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/#mocktails" className="hover:text-[#2C1E16] transition-colors">
-                  Mocktails &amp; Sips
+                <Link to="/#highlights" className="hover:text-[#2C1E16] transition-colors">
+                  Signature Highlights
                 </Link>
               </li>
               <li>

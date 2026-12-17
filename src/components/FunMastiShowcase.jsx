@@ -116,9 +116,15 @@ export default function FunMastiShowcase() {
     <section
       id="fun-masti"
       data-scroll-reveal
-      className="editorial-section scroll-mt-24 bg-[#F2EAE0]/60 border-t border-[#B8860B]/10 py-12 sm:py-20 lg:py-24 overflow-hidden"
+      className="editorial-section scroll-mt-24 relative cafe-ambient-wash border-t border-[#B8860B]/12 py-12 sm:py-20 lg:py-24 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Animated Ambient Background Color Orbs */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="cafe-orb-terracotta absolute -top-20 left-1/4 w-72 h-72 sm:w-96 sm:h-96 rounded-full blur-3xl" />
+        <div className="cafe-orb-gold absolute -bottom-24 right-1/4 w-72 h-72 sm:w-96 sm:h-96 rounded-full blur-3xl" />
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-6 sm:mb-10">
           <div>
@@ -168,7 +174,7 @@ export default function FunMastiShowcase() {
 
         {/* Main Auto-Sliding Showcase Card */}
         <div
-          className="bg-[#2C1E16] text-[#FAF6F0] rounded-2xl sm:rounded-3xl border border-[#B8860B]/30 overflow-hidden shadow-[0_20px_48px_rgba(44,30,22,0.16)] mb-6 sm:mb-8"
+          className="espresso-spotlight-surface text-[#FAF6F0] rounded-2xl sm:rounded-3xl border border-[#B8860B]/30 overflow-hidden shadow-[0_22px_50px_rgba(44,30,22,0.18)] mb-6 sm:mb-8"
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
           onFocus={() => setIsHovered(true)}

@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, useCallback } from 'react';
+import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import {
@@ -22,6 +22,7 @@ export default function InteriorShowcase() {
   const [isSpotlightPaused, setIsSpotlightPaused] = useState(false);
   const [selectedSpace, setSelectedSpace] = useState('All Spaces');
   const [lightboxIndex, setLightboxIndex] = useState(null);
+  const touchStartX = useRef(null);
 
   const filteredPhotos = useMemo(() => {
     if (selectedSpace === 'All Spaces') return INTERIOR_PHOTOS;
@@ -109,8 +110,15 @@ export default function InteriorShowcase() {
     <section
       id="interior"
       data-scroll-reveal
-      className="editorial-section scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 lg:py-24"
+      className="editorial-section scroll-mt-24 relative overflow-hidden py-12 sm:py-20 lg:py-24"
     >
+      {/* Animated Ambient Background Color Orbs */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="cafe-orb-teal absolute -top-24 right-0 w-72 h-72 sm:w-96 sm:h-96 rounded-full blur-3xl" />
+        <div className="cafe-orb-gold absolute bottom-0 -left-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full blur-3xl" />
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-6 sm:mb-10">
         <div>
@@ -144,6 +152,22 @@ export default function InteriorShowcase() {
             onMouseLeave={() => setIsSpotlightPaused(false)}
             onFocus={() => setIsSpotlightPaused(true)}
             onBlur={() => setIsSpotlightPaused(false)}
+            onTouchStart={(e) => {
+              touchStartX.current = e.touches[0]?.clientX ?? null;
+            }}
+            onTouchEnd={(e) => {
+              if (touchStartX.current === null || spotlightPhotos.length <= 1) return;
+              const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+              const diff = touchStartX.current - endX;
+              if (Math.abs(diff) > 40) {
+                setSpotlightIndex((prev) =>
+                  diff > 0
+                    ? (prev + 1) % spotlightPhotos.length
+                    : (prev - 1 + spotlightPhotos.length) % spotlightPhotos.length
+                );
+              }
+              touchStartX.current = null;
+            }}
           >
             {spotlightPhotos.map((photo, idx) => {
               const isActive = idx === spotlightIndex;
@@ -350,7 +374,7 @@ export default function InteriorShowcase() {
             onClick={() => openLightboxForPhoto(photo.id)}
             style={{ '--interior-delay': `${index * 45}ms` }}
             aria-label={`View ${photo.title}`}
-            className="interior-card-enter group relative aspect-square rounded-2xl overflow-hidden bg-[#F2EAE0] border border-[#B8860B]/18 shadow-[0_4px_16px_rgba(44,30,22,0.05)] hover:-translate-y-1 hover:shadow-[0_14px_28px_rgba(44,30,22,0.14)] hover:border-[#B8860B]/55 transition-[transform,box-shadow,border-color] duration-300 text-left cursor-pointer"
+            className="interior-card-enter aesthetic-photo-card group relative aspect-square rounded-2xl overflow-hidden bg-[#F2EAE0] border border-[#B8860B]/18 shadow-[0_4px_16px_rgba(44,30,22,0.05)] hover:-translate-y-1 hover:shadow-[0_14px_28px_rgba(44,30,22,0.14)] hover:border-[#B8860B]/55 transition-[transform,box-shadow,border-color] duration-300 text-left cursor-pointer"
           >
             <img
               src={photo.imageUrl}
@@ -377,7 +401,7 @@ export default function InteriorShowcase() {
           </button>
         ))}
       </div>
-
+      </div>
       {/* Interior Photo Lightbox (portaled to document.body to avoid parent transform clipping) */}
       {activeLightboxItem &&
         createPortal(

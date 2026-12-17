@@ -67,8 +67,15 @@ export default function SignatureHighlights({ featuredItems = [] }) {
     <section
       id="highlights"
       data-scroll-reveal
-      className="editorial-section scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 lg:py-24"
+      className="editorial-section scroll-mt-24 relative overflow-hidden py-12 sm:py-20 lg:py-24"
     >
+      {/* Animated Warm Ambient Color Orbs */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="cafe-orb-gold absolute -top-24 -right-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full blur-3xl" />
+        <div className="cafe-orb-terracotta absolute bottom-0 -left-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full blur-3xl" />
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       {/* Section Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-6 sm:mb-10">
         <div>
@@ -100,7 +107,7 @@ export default function SignatureHighlights({ featuredItems = [] }) {
             <div
               key={item.id}
               style={{ '--signature-delay': `${index * 65}ms` }}
-              className="signature-card-enter group bg-[#F2EAE0] rounded-2xl border border-[#B8860B]/15 overflow-hidden shadow-[0_6px_20px_rgba(44,30,22,0.04)] hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(44,30,22,0.12)] hover:border-[#B8860B]/45 transition-[transform,box-shadow,border-color] duration-300 flex flex-row sm:flex-col"
+              className="signature-card-enter aesthetic-photo-card group bg-[#F2EAE0] rounded-2xl border border-[#B8860B]/18 overflow-hidden shadow-[0_6px_20px_rgba(44,30,22,0.05)] hover:-translate-y-1 hover:shadow-[0_16px_34px_rgba(44,30,22,0.14)] hover:border-[#C86D51]/55 transition-[transform,box-shadow,border-color] duration-300 flex flex-row sm:flex-col"
             >
               <div className="relative w-28 sm:w-full shrink-0 aspect-square sm:aspect-[16/9] overflow-hidden bg-[#F2EAE0]">
                 <MenuImage
@@ -163,26 +170,29 @@ export default function SignatureHighlights({ featuredItems = [] }) {
                 onClick={() => openLightbox(index)}
                 style={{ '--signature-delay': `${index * 55}ms` }}
                 aria-label={`View ${dish.title}`}
-                className="signature-card-enter group bg-[#F2EAE0] rounded-2xl border border-[#B8860B]/18 overflow-hidden shadow-[0_4px_16px_rgba(44,30,22,0.05)] hover:-translate-y-1 hover:shadow-[0_14px_28px_rgba(44,30,22,0.13)] hover:border-[#B8860B]/55 transition-[transform,box-shadow,border-color] duration-300 text-left flex flex-col cursor-pointer"
+                className="signature-card-enter aesthetic-photo-card group relative aspect-square rounded-2xl border border-[#B8860B]/20 overflow-hidden bg-[#1A110B] shadow-[0_6px_18px_rgba(44,30,22,0.07)] hover:-translate-y-1 hover:shadow-[0_16px_32px_rgba(44,30,22,0.16)] hover:border-[#C86D51]/60 transition-[transform,box-shadow,border-color] duration-300 text-left cursor-pointer"
               >
-                <div className="relative aspect-square w-full overflow-hidden bg-[#2C1E16]">
-                  <img
-                    src={dish.imageUrl}
-                    alt={dish.title}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
-                  />
-                  <div className="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-[#FAF6F0]/90 text-[#2C1E16] flex items-center justify-center opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 transition-all duration-200 shadow-sm">
-                    <Expand className="w-3.5 h-3.5" />
-                  </div>
-                </div>
-
-                <div className="p-3 sm:p-4 flex-1 flex flex-col justify-between gap-1 bg-[#F2EAE0]">
-                  <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C86D51]">
+                <img
+                  src={dish.imageUrl}
+                  alt={dish.title}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.07]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#160D08]/92 via-[#160D08]/20 to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-300"
+                />
+                <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 z-10">
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#FAF6F0]/90 backdrop-blur-sm text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.12em] text-[#2C1E16] shadow-sm">
                     {dish.tag}
                   </span>
-                  <h4 className="font-serif text-sm sm:text-base font-semibold text-[#2C1E16] leading-snug line-clamp-2">
+                  <span className="w-7 h-7 rounded-full bg-[#FAF6F0]/90 text-[#2C1E16] flex items-center justify-center opacity-90 sm:opacity-0 sm:scale-90 sm:group-hover:opacity-100 sm:group-hover:scale-100 transition-all duration-200 shadow-sm shrink-0">
+                    <Expand className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+                <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4 z-10">
+                  <h4 className="font-serif text-xs sm:text-base font-semibold text-[#FAF6F0] leading-snug line-clamp-2">
                     {dish.title}
                   </h4>
                 </div>
@@ -191,6 +201,7 @@ export default function SignatureHighlights({ featuredItems = [] }) {
           </div>
         </div>
       )}
+      </div>
 
       {/* Lightbox Modal (portaled to body to prevent transform clipping) */}
       {activeDish &&

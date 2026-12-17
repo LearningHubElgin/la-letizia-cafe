@@ -16,7 +16,6 @@ import { useCafe } from '../../context/CafeContext';
 import { SEATING_ZONES } from '../../data/seedData';
 import { CAFE_INFO } from '../../data/cafeInfo';
 import SignatureHighlights from '../../components/SignatureHighlights';
-import MocktailShowcase from '../../components/MocktailShowcase';
 import InteriorShowcase from '../../components/InteriorShowcase';
 import FunMastiShowcase from '../../components/FunMastiShowcase';
 import { WhatsAppIcon } from '../../components/WhatsAppFloat';
@@ -118,7 +117,7 @@ export default function HomePage() {
     <div>
       {/* Hero Section */}
       <section
-        className="hero-entrance is-revealed relative overflow-hidden bg-[#2C1E16] text-[#FAF6F0]"
+        className="hero-entrance is-revealed relative overflow-hidden bg-[#2C1E16] text-[#FAF6F0] min-h-[62svh] sm:min-h-0 flex flex-col justify-end sm:block"
         onTouchStart={handleHeroTouchStart}
         onTouchEnd={handleHeroTouchEnd}
       >
@@ -172,57 +171,68 @@ export default function HomePage() {
         </div>
 
         <div
-          className={`absolute inset-0 pointer-events-none ${currentSlide.type === 'video' ? 'hero-video-scrim--clear' : 'hero-video-scrim'
-            }`}
+          className={`absolute inset-0 pointer-events-none ${
+            currentSlide.type === 'video' ? 'hero-video-scrim--clear' : 'hero-video-scrim'
+          }`}
+        />
+        {/* Extra mobile-only bottom-heavy scrim for crisp text legibility over sunlit interior shots */}
+        <div
+          aria-hidden="true"
+          className="sm:hidden absolute inset-0 pointer-events-none bg-gradient-to-t from-[#160E09]/90 via-[#160E09]/40 to-transparent"
         />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-16 lg:px-20 pt-12 pb-20 sm:py-28 lg:py-36">
-          <div className="hero-copy max-w-2xl space-y-4 sm:space-y-6">
-            <h1 className="hero-title font-serif text-3xl sm:text-6xl lg:text-[4.25rem] font-bold leading-[1.08] tracking-tight">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-16 lg:px-20 pt-28 pb-16 sm:py-28 lg:py-36">
+          <div className="hero-copy max-w-2xl space-y-3.5 sm:space-y-6">
+            <h1 className="hero-title font-serif text-[1.85rem] sm:text-6xl lg:text-[4.25rem] font-bold leading-[1.1] tracking-tight">
               {CAFE_INFO.name}
             </h1>
 
-            <p className="hero-subtitle text-base sm:text-2xl font-semibold text-[#FAF6F0] leading-snug">
+            <p className="hero-subtitle text-sm sm:text-2xl font-medium sm:font-semibold text-[#FAF6F0]/95 leading-snug max-w-md sm:max-w-none">
               Crafted Coffee, Fresh Viennoiserie &amp; Warm Moments
             </p>
 
             {/* CTAs */}
-            <div className="hero-actions flex flex-wrap items-center gap-3 pt-1 sm:pt-2">
+            <div className="hero-actions flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1 sm:pt-2">
               <Link
                 to="/reserve"
-                className="inline-flex items-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-[#C86D51] hover:bg-[#B8860B] text-[#2C1E16] font-semibold text-xs sm:text-sm shadow-lg transition-all duration-300 hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-full bg-[#C86D51] hover:bg-[#B8860B] text-[#2C1E16] font-semibold text-xs sm:text-sm shadow-lg transition-all duration-300 hover:-translate-y-0.5"
               >
                 Reserve a Table
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 to="/menu"
-                className="inline-flex items-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-[#FAF6F0]/10 hover:bg-[#FAF6F0]/20 border border-[#FAF6F0]/30 text-[#FAF6F0] font-semibold text-xs sm:text-sm backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-full bg-[#1E130D]/60 sm:bg-[#FAF6F0]/10 hover:bg-[#1E130D]/80 sm:hover:bg-[#FAF6F0]/20 border border-[#FAF6F0]/40 sm:border-[#FAF6F0]/30 text-[#FAF6F0] font-semibold text-xs sm:text-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5"
               >
                 Explore Menu
               </Link>
             </div>
-
-            {/* Hours & Location Strip */}
-            <div className="pt-4 sm:pt-8 flex flex-col sm:flex-row sm:flex-wrap gap-x-6 gap-y-2.5 text-xs sm:text-sm text-[#FAF6F0]/85 border-t border-[#FAF6F0]/20">
-              <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-[#FAF6F0] shrink-0" />
-                <span>{CAFE_INFO.hours} (Late-Night Rooftop)</span>
-              </div>
-              <div className="flex items-start sm:items-center gap-2">
-                <MapPin className="w-4 h-4 text-[#FAF6F0] shrink-0 mt-0.5 sm:mt-0" />
-                <span>{CAFE_INFO.address}</span>
-              </div>
-            </div>
           </div>
         </div>
+
+        {/* Mobile Bottom Slide Dots */}
+        {visibleSlides.length > 1 && (
+          <div className="sm:hidden absolute bottom-5 left-4 z-20 flex items-center gap-1.5">
+            {visibleSlides.map((slide, idx) => (
+              <button
+                key={slide.id}
+                type="button"
+                onClick={() => setActiveBannerIndex(idx)}
+                aria-label={`Show slide ${idx + 1}: ${slide.label}`}
+                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                  idx === safeBannerIndex ? 'w-5 bg-[#C86D51]' : 'w-1.5 bg-[#FAF6F0]/50'
+                }`}
+              />
+            ))}
+          </div>
+        )}
 
         {/* Clean Side Arrow Controls (< and >, bottom-right on mobile so text stays full width) */}
         <button
           type="button"
           onClick={() => advanceBanner(-1)}
           aria-label="Previous slide"
-          className="absolute bottom-4 right-15 sm:bottom-auto sm:right-auto sm:left-6 sm:top-1/2 sm:-translate-y-1/2 z-20 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#1E130D]/65 hover:bg-[#1E130D]/90 backdrop-blur-md border border-[#FAF6F0]/25 text-[#FAF6F0] flex items-center justify-center shadow-lg transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+          className="absolute bottom-3.5 right-14 sm:bottom-auto sm:right-auto sm:left-6 sm:top-1/2 sm:-translate-y-1/2 z-20 w-8 h-8 sm:w-11 sm:h-11 rounded-full bg-[#1E130D]/70 hover:bg-[#1E130D]/90 backdrop-blur-md border border-[#FAF6F0]/30 text-[#FAF6F0] flex items-center justify-center shadow-lg transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
         >
           <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
         </button>
@@ -231,7 +241,7 @@ export default function HomePage() {
           type="button"
           onClick={() => advanceBanner(1)}
           aria-label="Next slide"
-          className="absolute bottom-4 right-4 sm:bottom-auto sm:right-6 sm:top-1/2 sm:-translate-y-1/2 z-20 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#1E130D]/65 hover:bg-[#1E130D]/90 backdrop-blur-md border border-[#FAF6F0]/25 text-[#FAF6F0] flex items-center justify-center shadow-lg transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+          className="absolute bottom-3.5 right-4 sm:bottom-auto sm:right-6 sm:top-1/2 sm:-translate-y-1/2 z-20 w-8 h-8 sm:w-11 sm:h-11 rounded-full bg-[#1E130D]/70 hover:bg-[#1E130D]/90 backdrop-blur-md border border-[#FAF6F0]/30 text-[#FAF6F0] flex items-center justify-center shadow-lg transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
         >
           <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
         </button>
@@ -247,21 +257,22 @@ export default function HomePage() {
             className="h-full bg-[#C86D51] hero-slide-progress"
           />
         </div>
-        <div className="hero-scroll-cue" aria-hidden="true" />
+        <div className="hero-scroll-cue hidden sm:block" aria-hidden="true" />
       </section>
 
       {/* Signature Highlights */}
       <SignatureHighlights featuredItems={featuredItems} />
 
-      {/* Mocktails & Coolers Showcase */}
-      <MocktailShowcase />
-
       {/* Café Experience & Ambiance */}
       <section
         data-scroll-reveal
-        className="editorial-section bg-[#F2EAE0] border-y border-[#B8860B]/10 py-10 sm:py-20 lg:py-24"
+        className="editorial-section relative overflow-hidden cafe-ambient-wash border-y border-[#B8860B]/12 py-10 sm:py-20 lg:py-24"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="cafe-orb-gold absolute -top-24 left-12 w-72 h-72 rounded-full blur-3xl" />
+          <div className="cafe-orb-terracotta absolute -bottom-24 right-12 w-72 h-72 rounded-full blur-3xl" />
+        </div>
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 items-center">
             <div className="lg:col-span-5 space-y-3.5 sm:space-y-5">
               <p className="editorial-kicker text-xs uppercase tracking-[0.2em] text-[#2C1E16] font-semibold">
