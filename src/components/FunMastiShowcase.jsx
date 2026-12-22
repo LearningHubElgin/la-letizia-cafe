@@ -14,12 +14,11 @@ import {
 import { FUN_MASTI_ITEMS } from '../data/funMastiData';
 import PhotoContactBadge from './PhotoContactBadge';
 
-const AUTO_SLIDE_MS = 4200;
+const AUTO_SLIDE_MS = 2000;
 
 export default function FunMastiShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
-  const [isHovered, setIsHovered] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const touchStartX = useRef(null);
 
@@ -34,7 +33,7 @@ export default function FunMastiShowcase() {
   }, [total]);
 
   useEffect(() => {
-    if (!isAutoPlaying || isHovered || lightboxIndex !== null || total <= 1) {
+    if (!isAutoPlaying || lightboxIndex !== null || total <= 1) {
       return undefined;
     }
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -43,7 +42,7 @@ export default function FunMastiShowcase() {
 
     const timer = window.setInterval(goNext, AUTO_SLIDE_MS);
     return () => window.clearInterval(timer);
-  }, [isAutoPlaying, isHovered, lightboxIndex, total, goNext]);
+  }, [isAutoPlaying, lightboxIndex, total, goNext]);
 
   const openLightbox = useCallback((idx) => {
     setActiveIndex(idx);
@@ -116,30 +115,27 @@ export default function FunMastiShowcase() {
       id="fun-masti"
       data-scroll-reveal
       className="scroll-mt-24 relative overflow-hidden bg-[#1A110B] text-[#FAF6F0] border-t border-[#B8860B]/20 min-h-[480px] sm:min-h-[560px] lg:min-h-[620px] flex flex-col justify-between py-12 sm:py-16 lg:py-20"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      onFocus={() => setIsHovered(true)}
-      onBlur={() => setIsHovered(false)}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      {/* Full-Bleed Background Memories Layer */}
+      {/* Full-Bleed Background Memories Sliding Track */}
       <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
-        {FUN_MASTI_ITEMS.map((item, idx) => {
-          const isActive = idx === activeIndex;
-          return (
-            <img
-              key={item.id}
-              src={item.imageUrl}
-              alt=""
-              loading={idx < 2 ? 'eager' : 'lazy'}
-              decoding="async"
-              className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ease-in-out ${
-                isActive ? 'opacity-100' : 'opacity-0 pointer-events-none'
-              }`}
-            />
-          );
-        })}
+        <div
+          className="flex h-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+          style={{ transform: `translate3d(-${activeIndex * 100}%, 0, 0)` }}
+        >
+          {FUN_MASTI_ITEMS.map((item) => (
+            <div key={item.id} className="relative w-full h-full shrink-0 overflow-hidden">
+              <img
+                src={item.imageUrl}
+                alt=""
+                loading="eager"
+                decoding="async"
+                className="w-full h-full object-cover object-center"
+              />
+            </div>
+          ))}
+        </div>
         {/* Clean Readable Gradient Veil */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#140C07]/90 via-[#140C07]/48 to-[#140C07]/68" />
       </div>

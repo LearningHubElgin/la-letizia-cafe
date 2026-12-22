@@ -145,13 +145,13 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/reserve" className="hover:text-[#2C1E16] transition-colors">
-                  Reserve a Table
+                <Link to="/about" className="hover:text-[#2C1E16] transition-colors">
+                  About Us
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="hover:text-[#2C1E16] transition-colors">
-                  About Us
+                <Link to="/reserve" className="hover:text-[#2C1E16] transition-colors">
+                  Reserve a Table
                 </Link>
               </li>
               <li>

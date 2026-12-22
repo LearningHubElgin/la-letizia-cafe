@@ -126,19 +126,6 @@ export function CafeProvider({ children }) {
 
   const createReservation = useCallback(
     (payload) => {
-      const conflict = hasReservationConflict(
-        payload.date,
-        payload.timeSlot,
-        payload.seatingZone
-      );
-      if (conflict) {
-        addToast(
-          `${payload.seatingZone} is already booked for ${payload.timeSlot} on ${payload.date}.`,
-          'error'
-        );
-        return { error: 'CONFLICT' };
-      }
-
       const newRes = {
         id: generateReservationId(reservations),
         guestName: payload.guestName.trim(),
@@ -153,10 +140,10 @@ export function CafeProvider({ children }) {
       };
 
       setReservations((prev) => [newRes, ...prev]);
-      addToast(`Reservation ${newRes.id} confirmed for ${newRes.guestName}`);
+      addToast(`Reservation ${newRes.id} prepared for ${newRes.guestName}`);
       return { reservation: newRes };
     },
-    [hasReservationConflict, reservations, addToast]
+    [reservations, addToast]
   );
 
   const value = {

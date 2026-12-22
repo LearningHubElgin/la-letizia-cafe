@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { CalendarCheck, Menu, X } from 'lucide-react';
 
 export default function Navbar() {
   const { pathname, hash } = useLocation();
@@ -23,7 +23,6 @@ export default function Navbar() {
     { to: '/', label: 'Home' },
     { to: '/menu', label: 'Menu' },
     { to: '/gallery', label: 'Gallery' },
-    { to: '/reserve', label: 'Reserve a Table' },
     { to: '/about', label: 'About Us' },
   ];
 
@@ -36,6 +35,13 @@ export default function Navbar() {
         : isActive
           ? 'text-[#FAF6F0] font-semibold after:scale-x-100 after:bg-[#B8860B]'
           : 'text-[#FAF6F0]/80 hover:text-[#FAF6F0] after:scale-x-0 after:bg-[#B8860B] hover:after:scale-x-100'
+    }`;
+
+  const reserveCtaClass = ({ isActive }) =>
+    `inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold tracking-wide transition-all duration-200 shadow-[0_6px_18px_rgba(200,109,81,0.28)] hover:-translate-y-0.5 ${
+      isActive
+        ? 'bg-[#B8860B] text-[#FAF6F0] ring-2 ring-[#FAF6F0]/50'
+        : 'bg-[#C86D51] hover:bg-[#B8860B] text-[#2C1E16] border border-[#B8860B]/40'
     }`;
 
   return (
@@ -75,12 +81,16 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden md:flex items-center gap-7 lg:gap-8">
           {navLinks.map((link) => (
             <NavLink key={link.to} to={link.to} className={linkClass} end={link.to === '/'}>
               {link.label}
             </NavLink>
           ))}
+          <NavLink to="/reserve" className={reserveCtaClass}>
+            <CalendarCheck className="w-4 h-4 shrink-0" />
+            <span>Reserve a Table</span>
+          </NavLink>
         </nav>
 
         {/* Mobile Menu Toggle */}
@@ -129,6 +139,22 @@ export default function Navbar() {
               {link.label}
             </NavLink>
           ))}
+          <div className="pt-2">
+            <NavLink
+              to="/reserve"
+              onClick={() => setMobileOpen(false)}
+              className={({ isActive }) =>
+                `w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-semibold transition-colors ${
+                  isActive
+                    ? 'bg-[#B8860B] text-[#FAF6F0]'
+                    : 'bg-[#C86D51] hover:bg-[#B8860B] text-[#2C1E16]'
+                }`
+              }
+            >
+              <CalendarCheck className="w-4 h-4 shrink-0" />
+              <span>Reserve a Table</span>
+            </NavLink>
+          </div>
         </div>
       )}
     </header>

@@ -19,52 +19,65 @@ import { WhatsAppIcon } from '../../components/WhatsAppFloat';
 export default function AboutPage() {
   return (
     <div className="bg-[#FAF6F0] text-[#2C1E16]">
-      {/* Story Hero */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-16 pb-12 sm:pb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <div className="lg:col-span-6 space-y-5">
-            <p className="editorial-kicker text-xs uppercase tracking-[0.2em] text-[#2C1E16] font-semibold">
-              About Us
-            </p>
-            <h1 className="font-serif text-3xl sm:text-5xl font-bold text-[#2C1E16] leading-tight">
-              A Warm Rooftop &amp; Glasshouse Haven in Ballygunge
-            </h1>
-            <p className="text-sm sm:text-base text-[#4A3525]/85 leading-relaxed">
-              Situated at {CAFE_INFO.address}, {CAFE_INFO.name} is designed for
-              unhurried conversations, freshly brewed coffee, multi-cuisine dining,
-              and late-night rooftop gatherings—open daily from midday until 5:00 AM.
-            </p>
-            <p className="text-sm sm:text-base text-[#4A3525]/85 leading-relaxed">
-              Whether you are stopping by for an afternoon coffee inside our sunlit
-              conservatory, celebrating with friends in our Private Section, or
-              enjoying open mic evenings on the rooftop, every corner is crafted
-              to feel welcoming.
-            </p>
+      {/* Story Hero with Full HD Background Image */}
+      <section className="relative overflow-hidden bg-[#1A100B] border-b border-[#B8860B]/20">
+        <img
+          src="/images/about-bg.jpg"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#160D08]/88 via-[#1A100B]/76 to-[#160D08]/62"
+        />
 
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <Link
-                to="/reserve"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#C86D51] hover:bg-[#B8860B] text-[#2C1E16] text-xs sm:text-sm font-semibold transition-colors"
-              >
-                Reserve a Table
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                to="/menu"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#F2EAE0] hover:bg-[#E8DAC6] border border-[#B8860B]/20 text-[#2C1E16] text-xs sm:text-sm font-semibold transition-colors"
-              >
-                Explore Menu
-              </Link>
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-12 sm:pb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-6 space-y-5">
+              <p className="editorial-kicker text-xs uppercase tracking-[0.2em] text-[#F2EAE0] font-semibold">
+                About Us
+              </p>
+              <h1 className="font-serif text-3xl sm:text-5xl font-bold text-[#FAF6F0] leading-tight">
+                A Warm Rooftop &amp; Glasshouse Haven in Ballygunge
+              </h1>
+              <p className="text-sm sm:text-base text-[#FAF6F0]/88 leading-relaxed">
+                Situated at {CAFE_INFO.address}, {CAFE_INFO.name} is designed for
+                unhurried conversations, freshly brewed coffee, multi-cuisine dining,
+                and late-night rooftop gatherings—open daily from midday until 5:00 AM.
+              </p>
+              <p className="text-sm sm:text-base text-[#FAF6F0]/85 leading-relaxed">
+                Whether you are stopping by for an afternoon coffee inside our sunlit
+                conservatory, celebrating with friends in our Private Section, or
+                enjoying open mic evenings on the rooftop, every corner is crafted
+                to feel welcoming.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <Link
+                  to="/reserve"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#C86D51] hover:bg-[#B8860B] text-[#2C1E16] text-xs sm:text-sm font-semibold transition-colors shadow-lg"
+                >
+                  Reserve a Table
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  to="/menu"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#FAF6F0]/12 hover:bg-[#FAF6F0]/22 border border-[#FAF6F0]/35 text-[#FAF6F0] text-xs sm:text-sm font-semibold backdrop-blur-sm transition-colors"
+                >
+                  Explore Menu
+                </Link>
+              </div>
             </div>
-          </div>
 
-          <div className="lg:col-span-6">
-            <div className="rounded-3xl overflow-hidden border border-[#B8860B]/20 shadow-[0_14px_38px_rgba(44,30,22,0.1)] aspect-[3/2] bg-[#2C1E16]">
-              <img
-                src="/images/hero-glasshouse.jpg"
-                alt="La Letizia Café & Restro sunlit glasshouse dining space"
-                className="w-full h-full object-cover"
-              />
+            <div className="lg:col-span-6">
+              <div className="rounded-3xl overflow-hidden border border-[#FAF6F0]/25 shadow-2xl aspect-[3/2] bg-[#2C1E16]">
+                <img
+                  src="/images/hero-glasshouse.jpg"
+                  alt="La Letizia Café & Restro sunlit glasshouse dining space"
+                  className="w-full h-full object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>
