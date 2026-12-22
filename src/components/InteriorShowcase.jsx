@@ -129,8 +129,8 @@ export default function InteriorShowcase() {
             Step Inside La Letizia
           </h2>
           <p className="text-sm sm:text-base text-[#4A3525]/80 mt-2 max-w-2xl">
-            From our emerald-lit glasshouse and sunlit conservatory to cozy
-            velvet and botanical indoor dining.
+            From our emerald-lit glasshouse and sunlit conservatory to our cozy
+            honeycomb indoor lounge.
           </p>
         </div>
         <Link
@@ -272,7 +272,7 @@ export default function InteriorShowcase() {
               </h3>
               <p className="text-sm text-[#4A3525]/85 leading-relaxed">
                 Whether you prefer sunlit glasshouse tables for afternoon coffee, emerald
-                night views after dusk, or cozy velvet &amp; botanical indoor booths, find a
+                night views after dusk, or cozy honeycomb indoor booths with foosball, find a
                 corner that fits your mood.
               </p>
 

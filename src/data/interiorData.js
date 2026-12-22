@@ -1,14 +1,8 @@
 /**
  * Curated Interior & Spaces Data for HomePage (`#interior`)
  * Imports 3 curated photos from `gallery img/enterior/`, using the
- * high-resolution (1512x1006) originals from `gallery img/enviroment/` where
- * available and the unique square shots directly from `gallery img/enterior/`.
+ * high-resolution (1512x1006) originals from `gallery img/enviroment/`.
  */
-
-const enteriorModules = import.meta.glob(
-  '../../gallery img/enterior/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
-  { eager: true, import: 'default' }
-);
 
 const enviromentModules = import.meta.glob(
   '../../gallery img/enviroment/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
@@ -49,12 +43,12 @@ export const INTERIOR_PHOTOS = [
     featured: true,
   },
   {
-    id: 'int-botanical-dining',
-    title: 'Velvet & Botanical Dining',
+    id: 'int-indoor-lounge',
+    title: 'Honeycomb Indoor Lounge',
     space: 'Indoor Lounge',
-    caption: 'Hanging greenery & warm ribbed lighting across intimate group tables.',
-    imageUrl: findImage(enteriorModules, '474766244_'),
-    isHd: false,
+    caption: 'Geometric gold-lit honeycomb walls, cushioned booths & foosball table.',
+    imageUrl: findImage(enviromentModules, '473377796_'),
+    isHd: true,
     featured: false,
   },
 ].filter((item) => Boolean(item.imageUrl));
