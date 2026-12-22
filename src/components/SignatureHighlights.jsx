@@ -162,7 +162,7 @@ export default function SignatureHighlights({ featuredItems = [] }) {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 lg:gap-5">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5">
             {DELICIOUS_HIGHLIGHTS.map((dish, index) => (
               <button
                 key={dish.id}
@@ -170,29 +170,22 @@ export default function SignatureHighlights({ featuredItems = [] }) {
                 onClick={() => openLightbox(index)}
                 style={{ '--signature-delay': `${index * 55}ms` }}
                 aria-label={`View ${dish.title}`}
-                className="signature-card-enter aesthetic-photo-card group relative aspect-square rounded-2xl border border-[#B8860B]/20 overflow-hidden bg-[#1A110B] shadow-[0_6px_18px_rgba(44,30,22,0.07)] hover:-translate-y-1 hover:shadow-[0_16px_32px_rgba(44,30,22,0.16)] hover:border-[#C86D51]/60 transition-[transform,box-shadow,border-color] duration-300 text-left cursor-pointer"
+                className="signature-card-enter group rounded-2xl border border-[#B8860B]/18 overflow-hidden bg-[#F2EAE0] shadow-[0_4px_14px_rgba(44,30,22,0.05)] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(44,30,22,0.1)] transition-[transform,box-shadow] duration-300 text-left cursor-pointer flex flex-col"
               >
-                <img
-                  src={dish.imageUrl}
-                  alt={dish.title}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.07]"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#160D08]/92 via-[#160D08]/20 to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-300"
-                />
-                <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 z-10">
-                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#FAF6F0]/90 backdrop-blur-sm text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.12em] text-[#2C1E16] shadow-sm">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#2C1E16]">
+                  <img
+                    src={dish.imageUrl}
+                    alt={dish.title}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                  />
+                </div>
+                <div className="p-3 sm:p-3.5 space-y-0.5">
+                  <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#C86D51]">
                     {dish.tag}
                   </span>
-                  <span className="w-7 h-7 rounded-full bg-[#FAF6F0]/90 text-[#2C1E16] flex items-center justify-center opacity-90 sm:opacity-0 sm:scale-90 sm:group-hover:opacity-100 sm:group-hover:scale-100 transition-all duration-200 shadow-sm shrink-0">
-                    <Expand className="w-3.5 h-3.5" />
-                  </span>
-                </div>
-                <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4 z-10">
-                  <h4 className="font-serif text-xs sm:text-base font-semibold text-[#FAF6F0] leading-snug line-clamp-2">
+                  <h4 className="font-serif text-xs sm:text-sm font-semibold text-[#2C1E16] leading-snug line-clamp-1">
                     {dish.title}
                   </h4>
                 </div>

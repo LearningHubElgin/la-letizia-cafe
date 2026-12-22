@@ -5,8 +5,6 @@ import {
   ArrowRight,
   Expand,
   Film,
-  Lock,
-  Sparkles,
   Users,
   Volume2,
   VolumeX,
@@ -95,11 +93,8 @@ export default function PrivateSectionShowcase() {
             <p className="editorial-kicker text-xs uppercase tracking-[0.2em] text-[#2C1E16] font-semibold mb-1.5">
               Exclusive Seating &amp; Celebrations
             </p>
-            <h2 className="font-serif text-2xl sm:text-4xl font-bold text-[#2C1E16] flex items-center gap-2.5">
-              <span>Private Section</span>
-              <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#C86D51]/15 text-[#C86D51]">
-                <Lock className="w-4 h-4" />
-              </span>
+            <h2 className="font-serif text-2xl sm:text-4xl font-bold text-[#2C1E16]">
+              Private Section
             </h2>
             <p className="text-sm sm:text-base text-[#4A3525]/80 mt-2 max-w-2xl">
               Enclosed cushioned booths and a dedicated screen lounge designed for
@@ -131,11 +126,7 @@ export default function PrivateSectionShowcase() {
               className="absolute inset-0 bg-gradient-to-t from-[#1E130D]/80 via-[#1E130D]/15 to-transparent pointer-events-none"
             />
 
-            <div className="absolute top-4 inset-x-4 flex items-center justify-between gap-2 z-10">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF6F0]/90 backdrop-blur-sm text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2C1E16] shadow-sm">
-                <Sparkles className="w-3 h-3 text-[#C86D51]" />
-                Private Booth
-              </span>
+            <div className="absolute top-4 right-4 z-10">
               <button
                 type="button"
                 onClick={() =>

@@ -1,5 +1,7 @@
 import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { createPortal } from 'react-dom';
+import { Link } from 'react-router-dom';
+import { ArrowRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { GALLERY_CATEGORIES, GALLERY_SECTIONS, GALLERY_ITEMS } from '../../data/galleryData';
 import PhotoContactBadge from '../../components/PhotoContactBadge';
 
@@ -68,14 +70,20 @@ export default function GalleryPage() {
   }, [filteredItems.length]);
 
   useEffect(() => {
-    if (lightboxIndex === null) return;
+    if (lightboxIndex === null) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const onKeyDown = (e) => {
       if (e.key === 'Escape') closeLightbox();
       if (e.key === 'ArrowLeft') showPrev();
       if (e.key === 'ArrowRight') showNext();
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [lightboxIndex, closeLightbox, showPrev, showNext]);
 
   const activeItem =
@@ -84,39 +92,10 @@ export default function GalleryPage() {
       : null;
 
   return (
-    <div
-      className="relative min-h-screen overflow-x-clip"
-      style={{
-        background: 'linear-gradient(180deg, #F8F1E7 0%, #EFE4D4 50%, #F7EFE4 100%)',
-      }}
-    >
-      {/* Subtle Paper/Linen Grain & Slow-Drifting Ambient Orbs */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 opacity-[0.035]"
-        style={{
-          backgroundImage:
-            'radial-gradient(#2C1E16 0.6px, transparent 0.6px)',
-          backgroundSize: '18px 18px',
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="gallery-ambient-orb pointer-events-none fixed -top-24 -left-24 w-[420px] h-[420px] rounded-full z-0 blur-3xl"
-        style={{ background: 'rgba(184, 134, 11, 0.12)' }}
-      />
-      <div
-        aria-hidden="true"
-        className="gallery-ambient-orb pointer-events-none fixed top-1/3 -right-28 w-[460px] h-[460px] rounded-full z-0 blur-3xl"
-        style={{
-          background: 'rgba(92, 58, 33, 0.08)',
-          animationDelay: '-7s',
-        }}
-      />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-12 sm:pb-16 space-y-10">
-        {/* Frosted-Parchment Category Filter Bar */}
-        <div className="inline-flex flex-wrap items-center gap-2 p-2 rounded-2xl bg-[#FAF5ED]/80 backdrop-blur-md border border-[#B8860B]/25 shadow-sm">
+    <div className="relative min-h-screen overflow-x-clip bg-[#FAF6F0]">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-12 sm:pb-16 space-y-10">
+        {/* Category Filter Bar */}
+        <div className="inline-flex flex-wrap items-center gap-2 p-2 rounded-2xl bg-[#F2EAE0] border border-[#B8860B]/20 shadow-sm">
           {GALLERY_CATEGORIES.map((category) => {
             const isActive = selectedCategory === category;
             return (
@@ -131,7 +110,7 @@ export default function GalleryPage() {
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap cursor-pointer transition-all duration-300 active:scale-95 ${
                   isActive
                     ? 'bg-[#2C1E16] text-[#FAF6F0] border border-[#B8860B]/50 shadow-[0_4px_14px_rgba(44,30,22,0.22)]'
-                    : 'text-[#4A3525] hover:bg-[#EFE4D4]/70 hover:text-[#2C1E16] border border-transparent'
+                    : 'text-[#4A3525] hover:bg-[#FAF6F0]/80 hover:text-[#2C1E16] border border-transparent'
                 }`}
               >
                 {category}
@@ -153,16 +132,11 @@ export default function GalleryPage() {
             return (
               <section key={sec.category} className="space-y-6">
                 {/* Section Header */}
-                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-[#B8860B]/15">
                   <div className="space-y-1.5">
                     <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#2C1E16]">
                       {sec.category}
                     </h2>
-                    <div className="flex items-center gap-2.5">
-                      <span className="h-px w-10 bg-[#B8860B]/70" />
-                      <span className="w-1.5 h-1.5 rotate-45 bg-[#B8860B]" />
-                      <span className="h-px w-28 bg-[#B8860B]/30" />
-                    </div>
                     <p className="text-sm text-[#4A3525]/80">{sec.subtitle}</p>
                   </div>
                   <span className="text-xs uppercase tracking-[0.18em] text-[#4A3525]/70 font-semibold shrink-0">
@@ -172,7 +146,7 @@ export default function GalleryPage() {
                 </div>
 
                 {/* Section Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 items-stretch">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 items-stretch">
                   {sectionItems.map((item, localIdx) => {
                     const globalIdx = filteredItems.findIndex((f) => f.id === item.id);
                     const isVisible = !!visibleCards[item.id];
@@ -183,7 +157,7 @@ export default function GalleryPage() {
                           if (globalIdx !== -1) cardRefs.current[globalIdx] = el;
                         }}
                         data-gallery-id={item.id}
-                        style={{ transitionDelay: `${(localIdx % 3) * 70}ms` }}
+                        style={{ transitionDelay: `${(localIdx % 3) * 60}ms` }}
                         onClick={() => openLightbox(globalIdx)}
                         role="button"
                         tabIndex={0}
@@ -196,16 +170,31 @@ export default function GalleryPage() {
                         }}
                         className={`gallery-card-reveal ${
                           isVisible ? 'is-visible' : ''
-                        } aspect-[4/3] bg-[#E8DAC6]/45 backdrop-blur-[2px] overflow-hidden cursor-pointer group flex items-center justify-center transition-shadow duration-500 hover:shadow-[0_18px_38px_-12px_rgba(44,30,22,0.28)]`}
+                        } rounded-2xl bg-[#F2EAE0] border border-[#B8860B]/18 overflow-hidden cursor-pointer group flex flex-col shadow-[0_4px_14px_rgba(44,30,22,0.05)] hover:-translate-y-0.5 hover:shadow-[0_14px_28px_rgba(44,30,22,0.12)] transition-[transform,box-shadow] duration-300`}
                       >
-                        <img
-                          src={getImageSrc(item)}
-                          alt={item.title}
-                          decoding="async"
-                          loading="lazy"
-                          onError={() => handleImageError(item.id)}
-                          className="w-full h-full object-contain block transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
-                        />
+                        <div className="aspect-[4/3] w-full bg-[#1A110B] overflow-hidden flex items-center justify-center">
+                          <img
+                            src={getImageSrc(item)}
+                            alt={item.title}
+                            decoding="async"
+                            loading="lazy"
+                            onError={() => handleImageError(item.id)}
+                            className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                          />
+                        </div>
+                        <div className="p-3.5 sm:p-4 space-y-1 flex-1 flex flex-col justify-between">
+                          <div className="space-y-0.5">
+                            <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#C86D51]">
+                              {item.category}
+                            </span>
+                            <h3 className="font-serif text-sm sm:text-base font-semibold text-[#2C1E16] leading-snug">
+                              {item.title}
+                            </h3>
+                          </div>
+                          <p className="text-xs text-[#4A3525]/80 line-clamp-2 leading-relaxed">
+                            {item.caption}
+                          </p>
+                        </div>
                       </div>
                     );
                   })}
@@ -214,64 +203,99 @@ export default function GalleryPage() {
             );
           })}
         </div>
+      </div>
 
-        {/* Smooth Animated Photo-Focused Lightbox Modal */}
-        {activeItem && (
+      {/* Portaled Lightbox Modal with Full Image Sizing & Context */}
+      {activeItem &&
+        createPortal(
           <div
-            className="gallery-lightbox-backdrop fixed inset-0 z-50 bg-[#1A110B]/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
+            className="gallery-lightbox-backdrop fixed inset-0 z-[70] bg-[#1A110B]/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
             onClick={closeLightbox}
             role="dialog"
             aria-modal="true"
             aria-label={activeItem.title}
           >
             <div
-              className="gallery-lightbox-panel relative max-w-5xl w-full flex flex-col items-center justify-center gap-3"
+              className="gallery-lightbox-panel relative w-full max-w-2xl max-h-[90vh] flex flex-col bg-[#FAF6F0] rounded-3xl overflow-hidden border border-[#B8860B]/30 shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               <button
                 type="button"
                 onClick={closeLightbox}
                 aria-label="Close lightbox"
-                className="absolute top-3 right-3 z-20 w-10 h-10 rounded-full bg-[#FAF6F0]/92 text-[#2C1E16] flex items-center justify-center hover:bg-[#FAF6F0] transition-colors cursor-pointer active:scale-95 shadow-lg"
+                className="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-[#FAF6F0]/95 text-[#2C1E16] flex items-center justify-center hover:bg-[#FAF6F0] transition-colors cursor-pointer active:scale-95 shadow-md"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
 
-              <button
-                type="button"
-                onClick={showPrev}
-                aria-label="Previous photo"
-                className="absolute left-2 sm:left-4 z-20 w-10 h-10 rounded-full bg-[#FAF6F0]/90 text-[#2C1E16] flex items-center justify-center hover:bg-[#FAF6F0] transition-colors cursor-pointer active:scale-95 shadow-lg"
-              >
-                <ChevronLeft className="w-5 h-5" />
-              </button>
+              <div className="relative bg-[#1A110B] flex-1 min-h-[280px] sm:min-h-[360px] flex items-center justify-center p-4 sm:p-6">
+                <button
+                  type="button"
+                  onClick={showPrev}
+                  aria-label="Previous photo"
+                  className="absolute left-3 z-20 w-9 h-9 rounded-full bg-[#FAF6F0]/90 text-[#2C1E16] flex items-center justify-center hover:bg-[#FAF6F0] transition-colors cursor-pointer active:scale-95 shadow-md"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
 
-              <div key={activeItem.id} className="gallery-slide-swap flex items-center justify-center">
-                <img
-                  src={getImageSrc(activeItem)}
-                  alt={activeItem.title}
-                  decoding="async"
-                  onError={() => handleImageError(activeItem.id)}
-                  className="max-h-[78vh] max-w-full w-auto h-auto object-contain block rounded-2xl"
-                />
+                <div
+                  key={activeItem.id}
+                  className="gallery-slide-swap w-full flex items-center justify-center"
+                >
+                  <img
+                    src={getImageSrc(activeItem)}
+                    alt={activeItem.title}
+                    decoding="async"
+                    onError={() => handleImageError(activeItem.id)}
+                    className="w-full max-w-[380px] sm:max-w-[460px] max-h-[58vh] object-contain rounded-2xl shadow-lg"
+                  />
+                </div>
+
+                <button
+                  type="button"
+                  onClick={showNext}
+                  aria-label="Next photo"
+                  className="absolute right-3 z-20 w-9 h-9 rounded-full bg-[#FAF6F0]/90 text-[#2C1E16] flex items-center justify-center hover:bg-[#FAF6F0] transition-colors cursor-pointer active:scale-95 shadow-md"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
               </div>
 
-              <button
-                type="button"
-                onClick={showNext}
-                aria-label="Next photo"
-                className="absolute right-2 sm:right-4 z-20 w-10 h-10 rounded-full bg-[#FAF6F0]/90 text-[#2C1E16] flex items-center justify-center hover:bg-[#FAF6F0] transition-colors cursor-pointer active:scale-95 shadow-lg"
-              >
-                <ChevronRight className="w-5 h-5" />
-              </button>
-
-              <div className="flex flex-wrap items-center justify-center gap-2.5 z-20">
-                <PhotoContactBadge variant="floating" />
+              <div className="p-5 sm:p-6 bg-[#FAF6F0] shrink-0 space-y-3">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="space-y-1">
+                    <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C86D51]">
+                      {activeItem.category}
+                    </span>
+                    <h3 className="font-serif text-xl font-bold text-[#2C1E16]">
+                      {activeItem.title}
+                    </h3>
+                  </div>
+                  <span className="text-xs font-semibold text-[#4A3525]/70 shrink-0 pt-1">
+                    {lightboxIndex + 1} / {filteredItems.length}
+                  </span>
+                </div>
+                <p className="text-xs sm:text-sm text-[#4A3525]/85 leading-relaxed">
+                  {activeItem.caption}
+                </p>
+                <div className="pt-1 flex flex-wrap items-center justify-between gap-2.5">
+                  <Link
+                    to={activeItem.category === 'Food Image' ? '/menu' : '/reserve'}
+                    onClick={closeLightbox}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#C86D51] hover:bg-[#B8860B] text-[#2C1E16] text-xs font-semibold transition-colors"
+                  >
+                    {activeItem.category === 'Food Image'
+                      ? 'View Full Menu'
+                      : 'Reserve a Table'}
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                  <PhotoContactBadge />
+                </div>
               </div>
             </div>
-          </div>
+          </div>,
+          document.body
         )}
-      </div>
     </div>
   );
 }

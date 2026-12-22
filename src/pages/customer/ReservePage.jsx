@@ -119,10 +119,10 @@ export default function ReservePage() {
 
             <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
               <Link
-                to={`/track?id=${confirmedReservation.id}`}
+                to="/menu"
                 className="px-6 py-3 rounded-full bg-[#FAF6F0] hover:bg-[#F2EAE0] text-[#2C1E16] text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
               >
-                Track Reservation Status
+                Explore Menu
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <button

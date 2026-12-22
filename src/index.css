@@ -1277,71 +1277,23 @@
   }
 }
 
-.cafe-ambient-wash {
-  background: linear-gradient(
-    125deg,
-    rgb(250 246 240) 0%,
-    rgb(245 234 221) 35%,
-    rgb(242 234 224) 68%,
-    rgb(249 241 232) 100%
-  );
-  background-size: 220% 220%;
-  animation: cafeAmbientGradient 18s ease-in-out infinite;
-}
+  .cafe-ambient-wash {
+    background-color: #F5EFE6;
+  }
 
-.cafe-orb-terracotta {
-  background: radial-gradient(circle, rgb(200 109 81 / 22%) 0%, transparent 70%);
-  animation: cafeOrbDrift 14s ease-in-out infinite;
-  will-change: transform, opacity;
-}
+  .cafe-orb-terracotta,
+  .cafe-orb-gold,
+  .cafe-orb-teal {
+    display: none;
+  }
 
-.cafe-orb-gold {
-  background: radial-gradient(circle, rgb(184 134 11 / 18%) 0%, transparent 70%);
-  animation: cafeOrbDrift 18s ease-in-out infinite reverse;
-  will-change: transform, opacity;
-}
+  .espresso-spotlight-surface {
+    background-color: #261912;
+  }
 
-.cafe-orb-teal {
-  background: radial-gradient(circle, rgb(32 126 118 / 14%) 0%, transparent 70%);
-  animation: cafeOrbDrift 16s ease-in-out 2s infinite;
-  will-change: transform, opacity;
-}
-
-.espresso-spotlight-surface {
-  background: linear-gradient(
-    135deg,
-    #251811 0%,
-    #311F16 42%,
-    #231712 72%,
-    #2E1D15 100%
-  );
-  background-size: 220% 220%;
-  animation: cafeAmbientGradient 14s ease-in-out infinite;
-}
-
-.aesthetic-photo-card {
-  position: relative;
-}
-
-.aesthetic-photo-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    115deg,
-    transparent 20%,
-    rgb(255 255 255 / 14%) 48%,
-    transparent 74%
-  );
-  transform: translateX(-115%);
-  transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-  z-index: 2;
-}
-
-.aesthetic-photo-card:hover::after {
-  transform: translateX(115%);
-}
+  .aesthetic-photo-card {
+    position: relative;
+  }
 
 @keyframes funMastiProgress {
   from {

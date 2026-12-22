@@ -24,7 +24,7 @@ export default function Navbar() {
     { to: '/menu', label: 'Menu' },
     { to: '/gallery', label: 'Gallery' },
     { to: '/reserve', label: 'Reserve a Table' },
-    { to: '/track', label: 'Track Reservation' },
+    { to: '/about', label: 'About Us' },
   ];
 
   const linkClass = ({ isActive }) =>

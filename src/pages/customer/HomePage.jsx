@@ -21,7 +21,7 @@ import PrivateSectionShowcase from '../../components/PrivateSectionShowcase';
 import FunMastiShowcase from '../../components/FunMastiShowcase';
 import { WhatsAppIcon } from '../../components/WhatsAppFloat';
 
-const HERO_VIDEO_DURATION_MS = 30000;
+const HERO_VIDEO_DURATION_MS = 10500;
 const HERO_PHOTO_DURATION_MS = 10000;
 
 const HERO_BANNER_SLIDES = [
@@ -80,20 +80,20 @@ export default function HomePage() {
     [visibleSlides.length]
   );
 
-  // Automatic Hero slideshow: 30s intro film -> 10s per AI background photo
+  // Automatic Hero slideshow: wait for full video playback (onEnded) -> 10s per photo
   useEffect(() => {
     const isVideoActive = currentSlide?.type === 'video';
 
     if (videoRef.current) {
       if (isVideoActive) {
         videoRef.current.currentTime = 0;
-        videoRef.current.play().catch(() => { });
+        videoRef.current.play().catch(() => {});
       } else {
         videoRef.current.pause();
       }
     }
 
-    if (visibleSlides.length <= 1) return undefined;
+    if (visibleSlides.length <= 1 || isVideoActive) return undefined;
 
     const delay = currentSlide?.durationMs ?? HERO_PHOTO_DURATION_MS;
     const timer = window.setTimeout(() => advanceBanner(1), delay);
@@ -118,11 +118,11 @@ export default function HomePage() {
     <div>
       {/* Hero Section */}
       <section
-        className="hero-entrance is-revealed relative overflow-hidden bg-[#2C1E16] text-[#FAF6F0] min-h-[62svh] sm:min-h-0 flex flex-col justify-end sm:block"
+        className="hero-entrance is-revealed relative overflow-hidden bg-[#160E09] text-[#FAF6F0] aspect-[16/10] sm:aspect-video min-h-[340px] sm:min-h-[480px] max-h-[calc(100svh-4rem)] sm:max-h-[calc(100svh-5rem)] w-full flex flex-col justify-end"
         onTouchStart={handleHeroTouchStart}
         onTouchEnd={handleHeroTouchEnd}
       >
-        {/* Horizontal Auto-Sliding Track: 30s Intro Video -> 10s AI Photos */}
+        {/* Horizontal Auto-Sliding Track: Full Intro Video -> Enhanced Glasshouse Photos */}
         <div
           aria-hidden="true"
           className="absolute inset-0 overflow-hidden"
@@ -135,10 +135,15 @@ export default function HomePage() {
               const isActive = safeBannerIndex === idx;
               if (slide.type === 'video') {
                 return (
-                  <div key={slide.id} className="relative w-full h-full shrink-0 overflow-hidden">
+                  <div key={slide.id} className="relative w-full h-full shrink-0 overflow-hidden bg-[#160E09] flex items-center justify-center">
+                    <img
+                      src={slide.poster}
+                      alt=""
+                      className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-35 pointer-events-none"
+                    />
                     <video
                       ref={videoRef}
-                      className="h-full w-full object-cover"
+                      className="relative z-10 h-full w-full object-contain"
                       src={slide.src}
                       poster={slide.poster}
                       autoPlay
@@ -172,24 +177,24 @@ export default function HomePage() {
         </div>
 
         <div
-          className={`absolute inset-0 pointer-events-none ${
+          className={`absolute inset-0 z-10 pointer-events-none ${
             currentSlide.type === 'video' ? 'hero-video-scrim--clear' : 'hero-video-scrim'
           }`}
         />
-        {/* Extra mobile-only bottom-heavy scrim for crisp text legibility over sunlit interior shots */}
+        {/* Bottom-heavy scrim for crisp text legibility without obscuring upper video visuals */}
         <div
           aria-hidden="true"
-          className="sm:hidden absolute inset-0 pointer-events-none bg-gradient-to-t from-[#160E09]/90 via-[#160E09]/40 to-transparent"
+          className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-t from-[#160E09]/80 via-[#160E09]/25 to-transparent"
         />
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-16 lg:px-20 pt-28 pb-16 sm:py-28 lg:py-36">
+        <div className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-16 lg:px-20 pt-20 pb-10 sm:pb-14 lg:pb-16">
           <div className="hero-copy max-w-2xl space-y-3.5 sm:space-y-6">
             <h1 className="hero-title font-serif text-[1.85rem] sm:text-6xl lg:text-[4.25rem] font-bold leading-[1.1] tracking-tight">
               {CAFE_INFO.name}
             </h1>
 
-            <p className="hero-subtitle text-sm sm:text-2xl font-medium sm:font-semibold text-[#FAF6F0]/95 leading-snug max-w-md sm:max-w-none">
-              Crafted Coffee, Fresh Viennoiserie &amp; Warm Moments
+            <p className="hero-subtitle text-sm sm:text-xl font-medium text-[#FAF6F0]/90 leading-snug max-w-md sm:max-w-lg">
+              Crafted Coffee, Multi-Cuisine Kitchen &amp; Rooftop Lounge in Ballygunge
             </p>
 
             {/* CTAs */}
@@ -246,19 +251,6 @@ export default function HomePage() {
         >
           <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
         </button>
-
-        {/* Live Slide Progress Bar */}
-        <div
-          aria-hidden="true"
-          className="absolute bottom-0 inset-x-0 z-20 h-[3px] bg-[#FAF6F0]/15"
-        >
-          <div
-            key={`${currentSlide.id}-${safeBannerIndex}`}
-            style={{ animationDuration: `${currentSlide.durationMs}ms` }}
-            className="h-full bg-[#C86D51] hero-slide-progress"
-          />
-        </div>
-        <div className="hero-scroll-cue hidden sm:block" aria-hidden="true" />
       </section>
 
       {/* Signature Highlights */}
@@ -267,46 +259,54 @@ export default function HomePage() {
       {/* Café Experience & Ambiance */}
       <section
         data-scroll-reveal
-        className="editorial-section relative overflow-hidden cafe-ambient-wash border-y border-[#B8860B]/12 py-10 sm:py-20 lg:py-24"
+        className="relative overflow-hidden border-y border-[#B8860B]/20 py-12 sm:py-20 lg:py-24 bg-[#1E130D]"
       >
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="cafe-orb-gold absolute -top-24 left-12 w-72 h-72 rounded-full blur-3xl" />
-          <div className="cafe-orb-terracotta absolute -bottom-24 right-12 w-72 h-72 rounded-full blur-3xl" />
-        </div>
+        <img
+          src="/images/experience-bg.jpg"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#1A100B]/85 via-[#1A100B]/72 to-[#1A100B]/60"
+        />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 items-center">
             <div className="lg:col-span-5 space-y-3.5 sm:space-y-5">
-              <p className="editorial-kicker text-xs uppercase tracking-[0.2em] text-[#2C1E16] font-semibold">
+              <p className="editorial-kicker text-xs uppercase tracking-[0.2em] text-[#F2EAE0] font-semibold">
                 The La Letizia Experience
               </p>
-              <h2 className="font-serif text-2xl sm:text-4xl font-bold text-[#2C1E16] leading-tight">
+              <h2 className="font-serif text-2xl sm:text-4xl font-bold text-[#FAF6F0] leading-tight">
                 A Rooftop &amp; Indoor Haven in Ballygunge
               </h2>
-              <p className="text-xs sm:text-base text-[#4A3525]/85 leading-relaxed">
+              <p className="text-xs sm:text-base text-[#FAF6F0]/85 leading-relaxed">
                 Located opposite Quest Mall Gate 5, {CAFE_INFO.name} brings together cozy
                 indoor booths, breezy outdoor seating, and a starlit rooftop lounge—perfect
                 for afternoon coffee, open mic evenings, and late-night bites.
               </p>
               <div className="grid grid-cols-2 gap-2.5 sm:gap-4 pt-1 sm:pt-2">
-                <div className="bg-[#FAF6F0] p-3 sm:p-4 rounded-xl border border-[#B8860B]/15 shadow-[0_2px_10px_rgba(44,30,22,0.03)]">
+                <div className="bg-[#FAF6F0]/95 backdrop-blur-sm p-3 sm:p-4 rounded-xl border border-[#B8860B]/20 shadow-md">
                   <div className="w-8 h-8 rounded-lg bg-[#F2EAE0] text-[#C86D51] flex items-center justify-center mb-2">
                     <Coffee className="w-4 h-4" />
                   </div>
                   <p className="font-serif font-semibold text-xs sm:text-sm text-[#2C1E16]">
                     Signature Brews
                   </p>
-                  <p className="text-[11px] sm:text-xs text-[#4A3525]/75 mt-0.5 leading-snug">
+                  <p className="text-[11px] sm:text-xs text-[#4A3525]/80 mt-0.5 leading-snug">
                     Cold coffees, lattes &amp; teas
                   </p>
                 </div>
-                <div className="bg-[#FAF6F0] p-3 sm:p-4 rounded-xl border border-[#B8860B]/15 shadow-[0_2px_10px_rgba(44,30,22,0.03)]">
+                <div className="bg-[#FAF6F0]/95 backdrop-blur-sm p-3 sm:p-4 rounded-xl border border-[#B8860B]/20 shadow-md">
                   <div className="w-8 h-8 rounded-lg bg-[#F2EAE0] text-[#C86D51] flex items-center justify-center mb-2">
                     <Croissant className="w-4 h-4" />
                   </div>
                   <p className="font-serif font-semibold text-xs sm:text-sm text-[#2C1E16]">
                     Multi-Cuisine Kitchen
                   </p>
-                  <p className="text-[11px] sm:text-xs text-[#4A3525]/75 mt-0.5 leading-snug">
+                  <p className="text-[11px] sm:text-xs text-[#4A3525]/80 mt-0.5 leading-snug">
                     Kebabs, pizzas, pastas &amp; more
                   </p>
                 </div>
@@ -318,7 +318,7 @@ export default function HomePage() {
               {SEATING_ZONES.map((zone) => (
                 <div
                   key={zone.id}
-                  className="bg-[#FAF6F0] rounded-xl sm:rounded-2xl p-3.5 sm:p-5 border border-[#B8860B]/15 flex flex-col justify-between gap-2.5 sm:gap-3 shadow-[0_4px_16px_rgba(44,30,22,0.03)] hover:border-[#C86D51]/50 hover:shadow-sm transition-all duration-300"
+                  className="bg-[#FAF6F0]/95 backdrop-blur-sm rounded-xl sm:rounded-2xl p-3.5 sm:p-5 border border-[#B8860B]/20 flex flex-col justify-between gap-2.5 sm:gap-3 shadow-md hover:border-[#C86D51] transition-all duration-300"
                 >
                   <div className="space-y-1 sm:space-y-1.5">
                     <span className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-[#C86D51]">

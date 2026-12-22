@@ -29,7 +29,7 @@ export const DELICIOUS_HIGHLIGHTS = [
     tag: 'Biryani',
     caption: 'Aromatic layered basmati biryani finished with crispy fried onions, fresh herbs & lime.',
     imageUrl: findDishImage(deliciousModules, '122461401_'),
-    isHd: false,
+    isHd: true,
   },
   {
     id: 'del-chicken-lollipop',
@@ -45,7 +45,7 @@ export const DELICIOUS_HIGHLIGHTS = [
     tag: 'Tandoori Starters',
     caption: 'Smoky tandoor-roasted chicken tikka served on a wooden board with crisp onion rings & lime.',
     imageUrl: findDishImage(deliciousModules, '132636450_'),
-    isHd: false,
+    isHd: true,
   },
   {
     id: 'del-drums-of-heaven',
@@ -53,7 +53,7 @@ export const DELICIOUS_HIGHLIGHTS = [
     tag: 'Chef Special',
     caption: 'Juicy foil-wrapped tandoori drumsticks tossed in rich garlic-chili glaze.',
     imageUrl: findDishImage(deliciousModules, '138657603_'),
-    isHd: false,
+    isHd: true,
   },
   {
     id: 'del-cheesy-pizza',
@@ -61,7 +61,7 @@ export const DELICIOUS_HIGHLIGHTS = [
     tag: 'Pizza',
     caption: 'Golden-baked crust loaded with mozzarella, sweet corn, olives, broccoli & bell peppers.',
     imageUrl: findDishImage(deliciousModules, '143971827_'),
-    isHd: false,
+    isHd: true,
   },
   {
     id: 'del-sizzling-platter',
@@ -69,7 +69,7 @@ export const DELICIOUS_HIGHLIGHTS = [
     tag: 'Continental',
     caption: 'Piping-hot sizzler platter with crispy cutlets, tossed noodles & roasted vegetables.',
     imageUrl: findDishImage(deliciousModules, '144454420_'),
-    isHd: false,
+    isHd: true,
   },
   {
     id: 'del-club-sandwich',
@@ -77,7 +77,7 @@ export const DELICIOUS_HIGHLIGHTS = [
     tag: 'Sandwich',
     caption: 'Toasted triple-decker club sandwiches paired with crunchy golden tortilla chips.',
     imageUrl: findDishImage(deliciousModules, '153536261_'),
-    isHd: false,
+    isHd: true,
   },
   {
     id: 'del-garlic-naan',
@@ -85,6 +85,6 @@ export const DELICIOUS_HIGHLIGHTS = [
     tag: 'Indian Bread',
     caption: 'Fluffy clay-oven naan brushed with butter and toasted nigella seeds.',
     imageUrl: findDishImage(deliciousModules, '154935284_'),
-    isHd: false,
+    isHd: true,
   },
 ].filter((item) => Boolean(item.imageUrl));

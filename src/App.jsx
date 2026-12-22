@@ -8,7 +8,7 @@ import HomePage from './pages/customer/HomePage';
 import MenuPage from './pages/customer/MenuPage';
 import GalleryPage from './pages/customer/GalleryPage';
 import ReservePage from './pages/customer/ReservePage';
-import TrackPage from './pages/customer/TrackPage';
+import AboutPage from './pages/customer/AboutPage';
 
 export default function App() {
   return (
@@ -21,7 +21,7 @@ export default function App() {
             <Route path="/menu" element={<MenuPage />} />
             <Route path="/gallery" element={<GalleryPage />} />
             <Route path="/reserve" element={<ReservePage />} />
-            <Route path="/track" element={<TrackPage />} />
+            <Route path="/about" element={<AboutPage />} />
           </Route>
 
           <Route path="*" element={<Navigate to="/" replace />} />

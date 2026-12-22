@@ -1,6 +1,7 @@
 /**
  * Curated Fun, Masti & Late-Night Vibes Data for HomePage (`#fun-masti`)
- * Curated photos imported from `gallery img/enviroment/`.
+ * Uses full-bleed widescreen (16:9 / 3:2) photos from `public/images/fun-masti/`
+ * and `gallery img/enviroment/` so every slide fills the section background cleanly.
  */
 
 const enviromentModules = import.meta.glob(
@@ -22,21 +23,21 @@ export const FUN_MASTI_ITEMS = [
     title: 'Friends & Rooftop Hangouts',
     mood: 'Group Hangouts',
     caption: 'Laughter, late-night stories, and starry fairy lights with your favorite crew.',
-    imageUrl: findEnvImage('471916905_'),
+    imageUrl: '/images/fun-masti/fm-group-rooftop.jpg',
   },
   {
     id: 'fm-college-meetups',
     title: 'After-College Meet-Ups',
     mood: 'Squad Vibes',
     caption: 'Ballygunge’s go-to hangout under glowing emerald neon lights.',
-    imageUrl: findEnvImage('486357236_'),
+    imageUrl: '/images/fun-masti/fm-college-meetups.jpg',
   },
   {
     id: 'fm-picture-perfect',
     title: 'Picture-Perfect Rooftop Nights',
     mood: 'Late-Night Vibes',
     caption: 'City skyline views, neon glow, and unhurried evenings open till late.',
-    imageUrl: findEnvImage('472878156_'),
+    imageUrl: '/images/fun-masti/fm-picture-perfect.jpg',
   },
   {
     id: 'fm-balloon-bar',
@@ -50,14 +51,14 @@ export const FUN_MASTI_ITEMS = [
     title: 'Rooftop Party & Fairy Lights',
     mood: 'Celebrations',
     caption: 'Golden balloons, vine-covered canopy, and warm evening lights.',
-    imageUrl: findEnvImage('471857049_'),
+    imageUrl: '/images/fun-masti/fm-rooftop-party.jpg',
   },
   {
     id: 'fm-foosball-lounge',
     title: 'Foosball & Honeycomb Lounge',
     mood: 'Games & Masti',
     caption: 'Friendly foosball rivalries, match screenings, and cozy booth seating.',
-    imageUrl: findEnvImage('471958807_'),
+    imageUrl: '/images/fun-masti/fm-foosball-lounge.jpg',
   },
   {
     id: 'fm-indoor-games',
@@ -92,6 +93,6 @@ export const FUN_MASTI_ITEMS = [
     title: 'Warm Edison Rope Glow',
     mood: 'Evening Mood',
     caption: 'Hand-knotted rope pendants casting a golden glow over the lounge.',
-    imageUrl: findEnvImage('471978768_'),
+    imageUrl: '/images/fun-masti/fm-edison-rope.jpg',
   },
 ].filter((item) => Boolean(item.imageUrl));
