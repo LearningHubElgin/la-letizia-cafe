@@ -336,8 +336,8 @@
 
   .hero-video-scrim {
     background-image:
-      linear-gradient(90deg, rgb(28 18 12 / 72%) 0%, rgb(28 18 12 / 38%) 48%, transparent 82%),
-      linear-gradient(0deg, rgb(28 18 12 / 24%), transparent 42%);
+      linear-gradient(90deg, rgb(24 15 10 / 62%) 0%, rgb(24 15 10 / 28%) 42%, transparent 72%),
+      linear-gradient(0deg, rgb(24 15 10 / 20%), transparent 38%);
     transition: opacity 500ms ease;
   }
 

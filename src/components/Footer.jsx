@@ -160,6 +160,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/#private-section" className="hover:text-[#2C1E16] transition-colors">
+                  Private Section
+                </Link>
+              </li>
+              <li>
                 <Link to="/#fun-masti" className="hover:text-[#2C1E16] transition-colors">
                   Fun &amp; Masti
                 </Link>

@@ -46,7 +46,16 @@ const ROOT_FILE_CATEGORY_MAP = {
 
 function resolveCategoryFromPath(filePath, fileName) {
   const normalized = filePath.toLowerCase().replace(/[_-]+/g, ' ');
-  if (normalized.includes('/food image/') || normalized.includes('/food/')) {
+  if (
+    normalized.includes('/food image/') ||
+    normalized.includes('/food/') ||
+    normalized.includes('/delicious/') ||
+    normalized.includes('/mocktail/') ||
+    normalized.includes('/mocktails/') ||
+    normalized.includes('/beverage/') ||
+    normalized.includes('/drink/') ||
+    normalized.includes('/drinks/')
+  ) {
     return 'Food Image';
   }
   if (

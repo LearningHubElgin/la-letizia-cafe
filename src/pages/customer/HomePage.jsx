@@ -17,6 +17,7 @@ import { SEATING_ZONES } from '../../data/seedData';
 import { CAFE_INFO } from '../../data/cafeInfo';
 import SignatureHighlights from '../../components/SignatureHighlights';
 import InteriorShowcase from '../../components/InteriorShowcase';
+import PrivateSectionShowcase from '../../components/PrivateSectionShowcase';
 import FunMastiShowcase from '../../components/FunMastiShowcase';
 import { WhatsAppIcon } from '../../components/WhatsAppFloat';
 
@@ -347,6 +348,9 @@ export default function HomePage() {
 
       {/* Cafe Interior & Spaces Showcase */}
       <InteriorShowcase />
+
+      {/* Private Section Showcase */}
+      <PrivateSectionShowcase />
 
       {/* Fun & Masti Auto-Sliding Moments */}
       <FunMastiShowcase />
