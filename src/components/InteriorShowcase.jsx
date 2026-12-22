@@ -254,20 +254,21 @@ export default function InteriorShowcase() {
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#C86D51]">
                 <span>{INTERIOR_PHOTOS.length} Curated Views</span>
                 <span aria-hidden="true">•</span>
-                <span>2 Distinct Zones</span>
+                <span>3 Distinct Zones</span>
               </div>
               <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#2C1E16] leading-snug">
                 Every Corner Crafted for Conversation
               </h3>
               <p className="text-sm text-[#4A3525]/85 leading-relaxed">
                 Whether you prefer sunlit glasshouse tables for afternoon coffee, emerald
-                night views after dusk, or cozy honeycomb indoor booths with foosball, find a
-                corner that fits your mood.
+                night views after dusk, open-air rooftop pergolas, or cozy honeycomb indoor
+                booths, find a corner that fits your mood.
               </p>
 
-              <div className="grid grid-cols-2 gap-2.5 pt-1">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
                 {[
-                  { label: 'Glasshouse Conservatory', space: 'Glasshouse' },
+                  { label: 'Glasshouse', space: 'Glasshouse' },
+                  { label: 'Rooftop Cabana', space: 'Rooftop Cabana' },
                   { label: 'Indoor Lounge', space: 'Indoor Lounge' },
                 ].map((zone) => (
                   <button

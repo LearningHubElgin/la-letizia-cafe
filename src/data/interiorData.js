@@ -20,6 +20,7 @@ function findImage(modules, prefix) {
 export const INTERIOR_SPACES = [
   'All Spaces',
   'Glasshouse',
+  'Rooftop Cabana',
   'Indoor Lounge',
 ];
 
@@ -39,6 +40,15 @@ export const INTERIOR_PHOTOS = [
     space: 'Glasshouse',
     caption: 'Bright daytime conservatory with warm timber tables & leather armchairs.',
     imageUrl: findImage(enviromentModules, '473582917_'),
+    isHd: true,
+    featured: true,
+  },
+  {
+    id: 'int-rooftop-canopy',
+    title: 'Rooftop Canopy & Party Pergola',
+    space: 'Rooftop Cabana',
+    caption: 'Vine-draped open-air pergola with warm fairy lights, Edison bulbs & party decor.',
+    imageUrl: '/images/rooftop-canopy.jpg',
     isHd: true,
     featured: true,
   },
