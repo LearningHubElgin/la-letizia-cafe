@@ -827,10 +827,53 @@
   background: #B8860B;
 }
 
+.book-sections-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.book-section-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.book-section-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-bottom: 1px dashed rgba(184, 134, 11, 0.35);
+  padding-bottom: 0.15rem;
+}
+
+.book-section-divider-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8C4A32;
+}
+
+.book-section-divider-cont {
+  font-size: 0.6rem;
+  font-style: italic;
+  color: rgba(74, 53, 37, 0.7);
+}
+
 .book-items-grid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
-  gap: 0.45rem;
+  gap: 0.35rem;
+}
+
+@media (min-width: 640px) {
+  .book-items-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
 }
 
 .book-menu-page .menu-item-card,
@@ -887,6 +930,8 @@
 }
 
 .book-page-number {
+  margin-top: auto;
+  padding-top: 0.25rem;
   align-self: center;
   color: rgba(74, 53, 37, 0.7);
   font-family: Georgia, "Times New Roman", serif;
@@ -906,7 +951,7 @@
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 1;
 }
 
 .book-cover-page {
@@ -1029,38 +1074,46 @@
   }
 
   .book-items-grid {
-    gap: 0.3rem;
+    gap: 0.25rem;
+  }
+
+  .book-section-divider-title {
+    font-size: 0.56rem;
+  }
+
+  .book-section-divider-cont {
+    font-size: 0.5rem;
   }
 
   .book-menu-page .menu-card-copy,
   .book-leaf-sheet .menu-card-copy {
-    padding: 0.2rem;
+    padding: 0.18rem;
   }
 
   .book-menu-page.book-page-right .menu-card-copy {
-    padding: 0.2rem;
+    padding: 0.18rem;
   }
 
   .book-menu-page .menu-item-card h3,
   .book-leaf-sheet .menu-item-card h3 {
-    font-size: 0.58rem;
+    font-size: 0.56rem;
   }
 
   .book-menu-page .menu-item-card > .menu-card-copy > div > div > span,
   .book-leaf-sheet .menu-item-card > .menu-card-copy > div > div > span {
-    font-size: 0.52rem;
+    font-size: 0.5rem;
   }
 
   .book-menu-page .menu-item-description,
   .book-leaf-sheet .menu-item-description {
-    font-size: 0.5rem;
-    line-height: 1.2;
+    font-size: 0.48rem;
+    line-height: 1.15;
   }
 
   .book-menu-page .menu-card-thumbnail,
   .book-leaf-sheet .menu-card-thumbnail {
-    width: 2.75rem;
-    height: 2.75rem;
+    width: 2.25rem;
+    height: 2.25rem;
   }
 }
 

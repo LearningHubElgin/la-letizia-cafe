@@ -25,10 +25,10 @@ export const MENU_CATEGORIES = [
 ];
 
 export const DIETARY_FILTERS = [
-  'Veg',
-  'Non-Veg',
-  'Signature',
-  'Bestseller',
+  "Veg",
+  "Non-Veg",
+  "Signature",
+  "Bestseller"
 ];
 
 export const REAL_MENU_ITEMS = [
@@ -98,7 +98,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/green-tea.webp",
+    "image": "/images/menu/ll-005.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -493,7 +493,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/clear-soup.jpg",
+    "image": "/images/menu/ll-033.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -521,7 +521,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/lemon-coriander-soup.webp",
+    "image": "/images/menu/ll-035.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -549,7 +549,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/hot-and-sour-soup.jpg",
+    "image": "/images/menu/ll-037.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -577,7 +577,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/sweet-corn-soup.jpg",
+    "image": "/images/menu/ll-039.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -591,7 +591,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/manchow-soup.jpg",
+    "image": "/images/menu/veg-manchow-soup.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -746,7 +746,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/peshawari-paneer-tikka.jpg",
+    "image": "/images/menu/ll-051.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -929,7 +929,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/chicken-drumsticks.jpg",
+    "image": "/images/menu/ll-064.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -1657,7 +1657,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/letizia-chilli-chicken-gravy.jpg",
+    "image": "/images/menu/ll-116.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -1671,7 +1671,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/letizia-chilli-chicken-gravy.jpg",
+    "image": "/images/menu/ll-117.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -1685,7 +1685,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/letizia-chilli-chicken-gravy.jpg",
+    "image": "/images/menu/ll-118.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -1699,7 +1699,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/letizia-chilli-chicken-gravy.jpg",
+    "image": "/images/menu/ll-119.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -1713,7 +1713,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/kadhai-paneer.jpg",
+    "image": "/images/menu/ll-120.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -1741,7 +1741,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/letizia-chilli-chicken-gravy.jpg",
+    "image": "/images/menu/ll-122.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -1755,7 +1755,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/letizia-chilli-chicken-gravy.jpg",
+    "image": "/images/menu/ll-123.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -1769,7 +1769,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/kadhai-paneer.jpg",
+    "image": "/images/menu/ll-124.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -1783,7 +1783,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/letizia-chilli-chicken-gravy.jpg",
+    "image": "/images/menu/ll-125.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -1797,7 +1797,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/letizia-chilli-chicken-gravy.jpg",
+    "image": "/images/menu/ll-126.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -1811,7 +1811,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/letizia-chilli-chicken-gravy.jpg",
+    "image": "/images/menu/ll-127.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -1825,7 +1825,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/letizia-chilli-chicken-gravy.jpg",
+    "image": "/images/menu/ll-128.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -1839,7 +1839,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/letizia-chilli-chicken-gravy.jpg",
+    "image": "/images/menu/ll-129.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -1853,7 +1853,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/letizia-chilli-chicken-gravy.jpg",
+    "image": "/images/menu/ll-130.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -1867,7 +1867,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/letizia-chilli-chicken-gravy.jpg",
+    "image": "/images/menu/ll-131.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -1881,7 +1881,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/letizia-chilli-chicken-gravy.jpg",
+    "image": "/images/menu/ll-132.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -1895,7 +1895,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/peshawari-paneer-tikka.jpg",
+    "image": "/images/menu/ll-133.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -1909,7 +1909,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/peshawari-paneer-tikka.jpg",
+    "image": "/images/menu/ll-134.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -1937,7 +1937,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/peshawari-paneer-tikka.jpg",
+    "image": "/images/menu/ll-136.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -1951,7 +1951,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/mushroom-soup.jpg",
+    "image": "/images/menu/ll-137.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -1966,7 +1966,7 @@ export const REAL_MENU_ITEMS = [
       "Non-Veg",
       "Signature"
     ],
-    "image": "/images/menu/murgh-peshawari.jpg",
+    "image": "/images/menu/ll-138.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -1980,7 +1980,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/murgh-peshawari.jpg",
+    "image": "/images/menu/ll-139.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -1994,7 +1994,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/jalandhari-chicken-tikka.jpg",
+    "image": "/images/menu/ll-140.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2008,7 +2008,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/murgh-peshawari.jpg",
+    "image": "/images/menu/ll-141.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2022,7 +2022,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/murgh-peshawari.jpg",
+    "image": "/images/menu/ll-142.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2050,7 +2050,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/chicken-drumsticks.jpg",
+    "image": "/images/menu/ll-144.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2064,7 +2064,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/jalandhari-chicken-tikka.jpg",
+    "image": "/images/menu/ll-145.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2079,7 +2079,7 @@ export const REAL_MENU_ITEMS = [
       "Non-Veg",
       "Signature"
     ],
-    "image": "/images/menu/jalandhari-chicken-tikka.jpg",
+    "image": "/images/menu/ll-146.jpg",
     "isAvailable": true,
     "featured": true
   },
@@ -2107,7 +2107,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/murgh-peshawari.jpg",
+    "image": "/images/menu/ll-148.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2121,7 +2121,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/jalandhari-chicken-tikka.jpg",
+    "image": "/images/menu/ll-149.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2135,7 +2135,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/jalandhari-chicken-tikka.jpg",
+    "image": "/images/menu/ll-150.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2149,7 +2149,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/murgh-peshawari.jpg",
+    "image": "/images/menu/ll-151.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2163,7 +2163,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/jalandhari-chicken-tikka.jpg",
+    "image": "/images/menu/ll-152.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2177,7 +2177,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/jalandhari-chicken-tikka.jpg",
+    "image": "/images/menu/ll-153.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2205,7 +2205,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/fish-fingers.jpg",
+    "image": "/images/menu/ll-155.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2219,7 +2219,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/fish-fingers.jpg",
+    "image": "/images/menu/ll-156.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2233,7 +2233,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/fish-fingers.jpg",
+    "image": "/images/menu/ll-157.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2247,7 +2247,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/fish-fingers.jpg",
+    "image": "/images/menu/ll-158.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2261,7 +2261,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/fish-fingers.jpg",
+    "image": "/images/menu/ll-159.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2275,7 +2275,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/murgh-peshawari.jpg",
+    "image": "/images/menu/ll-160.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2289,7 +2289,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/murgh-peshawari.jpg",
+    "image": "/images/menu/ll-161.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2303,7 +2303,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/murgh-peshawari.jpg",
+    "image": "/images/menu/ll-162.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2317,7 +2317,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/murgh-peshawari.jpg",
+    "image": "/images/menu/ll-163.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2331,7 +2331,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/kadhai-paneer.jpg",
+    "image": "/images/menu/ll-164.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2345,7 +2345,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/kadhai-paneer.jpg",
+    "image": "/images/menu/ll-165.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2359,7 +2359,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/kadhai-paneer.jpg",
+    "image": "/images/menu/ll-166.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2387,7 +2387,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/kadhai-paneer.jpg",
+    "image": "/images/menu/ll-168.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2401,7 +2401,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/kadhai-paneer.jpg",
+    "image": "/images/menu/ll-169.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2415,7 +2415,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/chicken-butter-masala.jpg",
+    "image": "/images/menu/ll-170.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2429,7 +2429,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/chicken-butter-masala.jpg",
+    "image": "/images/menu/ll-171.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2443,7 +2443,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/chicken-butter-masala.jpg",
+    "image": "/images/menu/ll-172.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2457,7 +2457,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/chicken-butter-masala.jpg",
+    "image": "/images/menu/ll-173.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2471,7 +2471,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/chicken-butter-masala.jpg",
+    "image": "/images/menu/ll-174.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2485,7 +2485,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/chicken-butter-masala.jpg",
+    "image": "/images/menu/ll-175.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2499,7 +2499,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/chicken-butter-masala.jpg",
+    "image": "/images/menu/ll-176.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2513,7 +2513,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/chicken-butter-masala.jpg",
+    "image": "/images/menu/ll-177.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2527,7 +2527,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/chicken-butter-masala.jpg",
+    "image": "/images/menu/ll-178.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2541,7 +2541,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/chicken-butter-masala.jpg",
+    "image": "/images/menu/ll-179.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2570,7 +2570,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/chicken-butter-masala.jpg",
+    "image": "/images/menu/ll-181.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2584,7 +2584,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/chicken-butter-masala.jpg",
+    "image": "/images/menu/ll-182.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2598,7 +2598,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/chicken-butter-masala.jpg",
+    "image": "/images/menu/ll-183.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2612,7 +2612,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/chicken-butter-masala.jpg",
+    "image": "/images/menu/ll-184.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2640,7 +2640,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/murgh-peshawari.jpg",
+    "image": "/images/menu/ll-186.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2654,7 +2654,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/veg-arrabiata-penne.jpg",
+    "image": "/images/menu/ll-187.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2668,7 +2668,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/murgh-peshawari.jpg",
+    "image": "/images/menu/ll-188.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2682,7 +2682,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/veg-white-sauce-pasta.jpg",
+    "image": "/images/menu/ll-189.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2696,7 +2696,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/chicken-cheese-sauce-pasta.jpg",
+    "image": "/images/menu/ll-190.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2710,7 +2710,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/garlic-naan.jpg",
+    "image": "/images/menu/ll-191.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2724,7 +2724,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/garlic-naan.jpg",
+    "image": "/images/menu/ll-192.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2738,7 +2738,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/garlic-naan.jpg",
+    "image": "/images/menu/ll-193.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2766,7 +2766,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/garlic-naan.jpg",
+    "image": "/images/menu/ll-195.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2780,7 +2780,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/garlic-naan.jpg",
+    "image": "/images/menu/ll-196.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2794,7 +2794,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/garlic-naan.jpg",
+    "image": "/images/menu/ll-197.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2808,7 +2808,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/garlic-naan.jpg",
+    "image": "/images/menu/ll-198.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2822,7 +2822,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/garlic-naan.jpg",
+    "image": "/images/menu/ll-199.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2836,7 +2836,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/garlic-naan.jpg",
+    "image": "/images/menu/ll-200.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2850,7 +2850,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/garlic-naan.jpg",
+    "image": "/images/menu/ll-201.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2864,7 +2864,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/garlic-naan.jpg",
+    "image": "/images/menu/ll-202.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2878,7 +2878,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/garlic-naan.jpg",
+    "image": "/images/menu/ll-203.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2892,7 +2892,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/veg-fried-rice.jpg",
+    "image": "/images/menu/ll-204.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2920,7 +2920,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/veg-fried-rice.jpg",
+    "image": "/images/menu/ll-206.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2934,7 +2934,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/veg-fried-rice.jpg",
+    "image": "/images/menu/ll-207.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2948,7 +2948,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/veg-fried-rice.jpg",
+    "image": "/images/menu/ll-208.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2962,7 +2962,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/veg-fried-rice.jpg",
+    "image": "/images/menu/ll-209.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2976,7 +2976,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/veg-fried-rice.jpg",
+    "image": "/images/menu/ll-210.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -2990,7 +2990,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/veg-fried-rice.jpg",
+    "image": "/images/menu/ll-211.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -3004,7 +3004,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/veg-fried-rice.jpg",
+    "image": "/images/menu/ll-212.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -3018,7 +3018,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/veg-fried-rice.jpg",
+    "image": "/images/menu/ll-213.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -3032,7 +3032,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/supreme-cheese-nachos.jpg",
+    "image": "/images/menu/ll-214.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -3060,7 +3060,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/paneer-tikka-pizza.jpg",
+    "image": "/images/menu/ll-216.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -3074,7 +3074,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/margherita-pizza.jpg",
+    "image": "/images/menu/ll-217.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -3116,7 +3116,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/paneer-tikka-pizza.jpg",
+    "image": "/images/menu/ll-220.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -3130,7 +3130,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/peri-peri-chicken-pizza.jpg",
+    "image": "/images/menu/ll-221.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -3158,7 +3158,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/peri-peri-chicken-pizza.jpg",
+    "image": "/images/menu/ll-223.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -3215,7 +3215,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/paneer-tikka-sandwich.jpg",
+    "image": "/images/menu/ll-227.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -3229,7 +3229,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/paneer-tikka-sandwich.jpg",
+    "image": "/images/menu/ll-228.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -3243,7 +3243,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/cheese-garlic-bread-sandwich.jpg",
+    "image": "/images/menu/ll-229.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -3271,7 +3271,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/chicken-sandwich.jpg",
+    "image": "/images/menu/ll-231.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -3285,7 +3285,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/cheese-garlic-bread-sandwich.jpg",
+    "image": "/images/menu/ll-232.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -3342,7 +3342,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/veg-arrabiata-penne.jpg",
+    "image": "/images/menu/ll-236.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -3356,7 +3356,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/veg-white-sauce-pasta.jpg",
+    "image": "/images/menu/ll-237.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -3370,7 +3370,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/chicken-cheese-sauce-pasta.jpg",
+    "image": "/images/menu/ll-238.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -3385,7 +3385,7 @@ export const REAL_MENU_ITEMS = [
       "Non-Veg",
       "Signature"
     ],
-    "image": "/images/menu/murgh-peshawari.jpg",
+    "image": "/images/menu/ll-239.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -3400,7 +3400,7 @@ export const REAL_MENU_ITEMS = [
       "Non-Veg",
       "Signature"
     ],
-    "image": "/images/menu/letizia-special-pizza.jpg",
+    "image": "/images/menu/ll-240.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -3415,7 +3415,7 @@ export const REAL_MENU_ITEMS = [
       "Veg",
       "Bestseller"
     ],
-    "image": "/images/menu/brownie-with-ice-cream.jpg",
+    "image": "/images/menu/ll-241.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -3429,7 +3429,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/letizia-chilli-chicken-gravy.jpg",
+    "image": "/images/menu/ll-242.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -3443,7 +3443,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/veg-fried-rice.jpg",
+    "image": "/images/menu/ll-243.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -3471,7 +3471,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/jalandhari-chicken-tikka.jpg",
+    "image": "/images/menu/ll-245.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -3485,7 +3485,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/chicken-butter-masala.jpg",
+    "image": "/images/menu/ll-246.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -3499,7 +3499,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/garlic-naan.jpg",
+    "image": "/images/menu/ll-247.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -3513,7 +3513,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/brownie-with-ice-cream.jpg",
+    "image": "/images/menu/ll-248.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -3542,7 +3542,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/brownie-with-ice-cream.jpg",
+    "image": "/images/menu/ll-250.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -3556,7 +3556,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/brownie-with-ice-cream.jpg",
+    "image": "/images/menu/ll-251.jpg",
     "isAvailable": true,
     "featured": false
   }

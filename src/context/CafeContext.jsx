@@ -9,7 +9,7 @@ import { generateReservationId } from '../utils/formatters';
 const CafeContext = createContext(null);
 
 const STORAGE_KEYS = {
-  MENU: 'la_letizia_menu_v13',
+  MENU: 'la_letizia_menu_v14',
   RESERVATIONS: 'la_letizia_reservations_v5',
 };
 

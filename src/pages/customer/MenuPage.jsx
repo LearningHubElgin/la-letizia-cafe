@@ -6,7 +6,8 @@ import { formatCurrency } from '../../utils/formatters';
 import MenuImage from '../../components/MenuImage';
 import VegBadge from '../../components/VegBadge';
 
-const MENU_ITEMS_PER_PAGE = 4;
+const MAX_MENU_PAGES = 15;
+const BASE_ITEMS_PER_PAGE = 18;
 
 function MenuBookBrand() {
   return (
@@ -33,87 +34,98 @@ function MenuBookPage({ page, side, isLeaf = false }) {
     );
   }
 
+  const pageHeading = page.sections.map((section) => section.category).join(' • ');
+
   return (
     <section
       className={`${isLeaf ? 'book-leaf-sheet' : 'magazine-page book-menu-page book-page-' + side}`}
-      aria-label={`Menu page ${page.pageNumber}: ${page.category}`}
+      aria-label={`Menu page ${page.pageNumber}: ${pageHeading}`}
     >
       <header className="book-menu-page-heading">
         <MenuBookBrand />
         <h2 className="magazine-page-heading font-serif font-bold text-[#2C1E16]">
-          {page.category}
+          {pageHeading}
         </h2>
       </header>
 
-      <div className="book-items-grid">
-        {page.items.map((item) => {
-          const available = item.isAvailable ?? item.available ?? true;
-          const tags = (item.dietaryTags || item.dietary || []).filter(
-            (tag) => tag !== 'Veg' && tag !== 'Non-Veg'
-          );
-          return (
-            <div
-              key={item.id}
-              className={`group menu-item-card bg-[#F2EAE0] rounded-xl border border-[#B8860B]/15 overflow-hidden shadow-[0_4px_12px_rgba(44,30,22,0.04)] flex flex-row ${
-                !available ? 'opacity-80' : 'menu-item-available'
-              }`}
-            >
-              <div className="menu-card-thumbnail relative w-12 h-12 sm:w-[84px] sm:h-[84px] shrink-0 bg-[#F2EAE0] overflow-hidden">
-                <MenuImage
-                  src={item.image}
-                  alt={item.name}
-                  loading="eager"
-                  className={`menu-card-image w-full h-full object-cover ${
-                    available ? 'group-hover:scale-[1.04]' : 'grayscale-[40%]'
-                  }`}
-                />
-                <span className="absolute top-1 left-1 max-w-[42px] sm:max-w-[76px] truncate px-1 py-0.5 rounded-full text-[8px] sm:text-[9px] leading-tight font-semibold bg-[#FAF6F0]/90 text-[#2C1E16] backdrop-blur-xs">
-                  {item.category}
-                </span>
-                {!available && (
-                  <span className="absolute bottom-1 left-1 px-1 py-0.5 rounded-full text-[8px] leading-tight font-semibold bg-[#FAF6F0]/90 text-[#2C1E16]">
-                    Sold Out
-                  </span>
-                )}
-              </div>
-
-              <div className="menu-card-copy min-w-0 flex-1 p-1 sm:p-3">
-                <div className="menu-card-content space-y-1">
-                  <div className="menu-card-title-row flex w-full items-start gap-1">
-                    <div className="menu-card-title flex min-w-0 flex-1 items-start gap-1">
-                      <VegBadge isVeg={item.isVeg} className="mt-0.5" />
-                      <h3 className="min-w-0 font-serif text-[10px] sm:text-base font-semibold text-[#2C1E16] leading-tight">
-                        {item.name}
-                      </h3>
-                    </div>
-                    <span className="menu-card-price ml-auto whitespace-nowrap font-bold text-[9px] sm:text-sm text-[#2C1E16] shrink-0 tabular-nums">
-                      {formatCurrency(item.price)}
-                    </span>
-                  </div>
-                  <p className="menu-item-description text-[9px] sm:text-xs text-[#4A3525]/90 leading-snug">
-                    {item.description}
-                  </p>
-                  {tags.length > 0 && (
-                    <div className="flex flex-wrap gap-1 pt-0.5">
-                      {tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className={`px-1 py-0.5 rounded-md text-[8px] sm:text-[10px] leading-tight font-semibold ${
-                            tag === 'Signature' || tag === 'Bestseller'
-                              ? 'bg-[#C86D51]/20 text-[#2C1E16] border border-[#2C1E16]/20'
-                              : 'bg-[#F2EAE0] text-[#4A3525]'
-                          }`}
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </div>
+      <div className="book-sections-stack">
+        {page.sections.map((section) => (
+          <div key={`${page.pageNumber}-${section.category}-${section.continued ? 'cont' : 'start'}`} className="book-section-group">
+            <div className="book-section-divider">
+              <span className="book-section-divider-title">{section.category}</span>
+              {section.continued && (
+                <span className="book-section-divider-cont">cont.</span>
+              )}
             </div>
-          );
-        })}
+            <div className="book-items-grid">
+              {section.items.map((item) => {
+                const available = item.isAvailable ?? item.available ?? true;
+                const tags = (item.dietaryTags || item.dietary || []).filter(
+                  (tag) => tag !== 'Veg' && tag !== 'Non-Veg'
+                );
+                return (
+                  <div
+                    key={item.id}
+                    className={`group menu-item-card bg-[#F2EAE0] rounded-xl border border-[#B8860B]/15 overflow-hidden shadow-[0_4px_12px_rgba(44,30,22,0.04)] flex flex-row ${
+                      !available ? 'opacity-80' : 'menu-item-available'
+                    }`}
+                  >
+                    <div className="menu-card-thumbnail relative w-9 h-9 sm:w-[54px] sm:h-[54px] shrink-0 bg-[#F2EAE0] overflow-hidden">
+                      <MenuImage
+                        src={item.image}
+                        alt={item.name}
+                        loading="eager"
+                        className={`menu-card-image w-full h-full object-cover ${
+                          available ? 'group-hover:scale-[1.04]' : 'grayscale-[40%]'
+                        }`}
+                      />
+                      {!available && (
+                        <span className="absolute bottom-0.5 left-0.5 px-1 py-0.5 rounded-full text-[7px] leading-tight font-semibold bg-[#FAF6F0]/90 text-[#2C1E16]">
+                          Sold Out
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="menu-card-copy min-w-0 flex-1 p-1 sm:px-2 sm:py-1.5">
+                      <div className="menu-card-content space-y-0.5">
+                        <div className="menu-card-title-row flex w-full items-start gap-1">
+                          <div className="menu-card-title flex min-w-0 flex-1 items-start gap-1">
+                            <VegBadge isVeg={item.isVeg} className="mt-0.5 shrink-0" />
+                            <h3 className="min-w-0 font-serif text-[10px] sm:text-[13px] font-semibold text-[#2C1E16] leading-tight">
+                              {item.name}
+                            </h3>
+                          </div>
+                          <span className="menu-card-price ml-auto whitespace-nowrap font-bold text-[9px] sm:text-xs text-[#2C1E16] shrink-0 tabular-nums">
+                            {formatCurrency(item.price)}
+                          </span>
+                        </div>
+                        <p className="menu-item-description text-[8px] sm:text-[11px] text-[#4A3525]/85 leading-tight">
+                          {item.description}
+                        </p>
+                        {tags.length > 0 && (
+                          <div className="flex flex-wrap gap-1 pt-0.5">
+                            {tags.map((tag) => (
+                              <span
+                                key={tag}
+                                className={`px-1 py-0.5 rounded text-[7px] sm:text-[9px] leading-tight font-semibold ${
+                                  tag === 'Signature' || tag === 'Bestseller'
+                                    ? 'bg-[#C86D51]/20 text-[#2C1E16] border border-[#2C1E16]/20'
+                                    : 'bg-[#F2EAE0] text-[#4A3525]'
+                                }`}
+                              >
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </div>
       <footer className="book-page-number">— {page.pageNumber} —</footer>
     </section>
@@ -183,20 +195,42 @@ export default function MenuPage() {
       .filter((section) => section.items.length > 0);
   }, [filteredItems]);
 
-  const bookPages = useMemo(
-    () =>
-      groupedSections.flatMap((section) => {
-        const pageCount = Math.ceil(section.items.length / MENU_ITEMS_PER_PAGE);
-        return Array.from({ length: pageCount }, (_, pageIndex) => ({
+  const itemsPerPage = useMemo(() => {
+    if (filteredItems.length === 0) return BASE_ITEMS_PER_PAGE;
+    return Math.max(
+      BASE_ITEMS_PER_PAGE,
+      Math.ceil(filteredItems.length / MAX_MENU_PAGES)
+    );
+  }, [filteredItems.length]);
+
+  const bookPages = useMemo(() => {
+    const pages = [];
+    let current = { sections: [], itemCount: 0 };
+
+    for (const section of groupedSections) {
+      let idx = 0;
+      while (idx < section.items.length) {
+        if (current.itemCount >= itemsPerPage) {
+          pages.push(current);
+          current = { sections: [], itemCount: 0 };
+        }
+        const available = itemsPerPage - current.itemCount;
+        const take = Math.min(available, section.items.length - idx);
+        current.sections.push({
           category: section.category,
-          items: section.items.slice(
-            pageIndex * MENU_ITEMS_PER_PAGE,
-            (pageIndex + 1) * MENU_ITEMS_PER_PAGE
-          ),
-        }));
-      }),
-    [groupedSections]
-  );
+          continued: idx > 0,
+          items: section.items.slice(idx, idx + take),
+        });
+        current.itemCount += take;
+        idx += take;
+      }
+    }
+
+    if (current.itemCount > 0) {
+      pages.push(current);
+    }
+    return pages;
+  }, [groupedSections, itemsPerPage]);
 
   const numberedBookPages = useMemo(
     () => bookPages.map((page, index) => ({ ...page, pageNumber: index + 1 })),
@@ -218,7 +252,13 @@ export default function MenuPage() {
   const safeSpreadIndex =
     totalSpreads > 0 ? Math.min(currentSpreadIndex, totalSpreads - 1) : 0;
   const activeSpread = totalSpreads > 0 ? bookSpreads[safeSpreadIndex] : null;
-  const spreadCategories = [activeSpread?.leftPage, activeSpread?.rightPage].filter(Boolean);
+  const spreadCategories = useMemo(() => {
+    const cats = new Set();
+    [activeSpread?.leftPage, activeSpread?.rightPage].forEach((page) => {
+      page?.sections?.forEach((sec) => cats.add(sec.category));
+    });
+    return cats;
+  }, [activeSpread]);
   const visibleLeftPage =
     pageTransition && turnDirection === 'next'
       ? pageTransition.fromSpread.leftPage
@@ -248,7 +288,7 @@ export default function MenuPage() {
       inline: 'center',
       block: 'nearest',
     });
-  }, [selectedCategory, activeSpread?.leftPage?.category, activeSpread?.rightPage?.category]);
+  }, [selectedCategory, safeSpreadIndex]);
 
   const goToSpread = (targetIndex, nextCategory) => {
     if (totalSpreads === 0) return;
@@ -280,9 +320,11 @@ export default function MenuPage() {
       setSelectedCategory(nextCategory);
     } else if (bookSpreads[clamped]) {
       const spread = bookSpreads[clamped];
-      setSelectedCategory(
-        spread.rightPage?.category || spread.leftPage?.category || 'All'
-      );
+      const firstCat =
+        spread.leftPage?.sections?.[0]?.category ||
+        spread.rightPage?.sections?.[0]?.category ||
+        'All';
+      setSelectedCategory(firstCat);
     }
   };
 
@@ -296,7 +338,14 @@ export default function MenuPage() {
       goToSpread(0, 'All');
       return;
     }
-    const idx = bookPages.findIndex((page) => page.category === category);
+    let idx = bookPages.findIndex((page) =>
+      page.sections.some((sec) => sec.category === category && !sec.continued)
+    );
+    if (idx === -1) {
+      idx = bookPages.findIndex((page) =>
+        page.sections.some((sec) => sec.category === category)
+      );
+    }
     if (idx !== -1) {
       goToSpread(Math.floor((idx + spreadOffset) / 2), category);
     } else {
@@ -332,8 +381,7 @@ export default function MenuPage() {
             const isActive =
               category === 'All'
                 ? selectedCategory === 'All'
-                : spreadCategories.some((page) => page.category === category) ||
-                  selectedCategory === category;
+                : spreadCategories.has(category) || selectedCategory === category;
             return (
               <button
                 type="button"
@@ -415,7 +463,10 @@ export default function MenuPage() {
         <div className="book-spread-layout">
           <div className="book-spread-navigation">
             <p className="text-xs uppercase tracking-[0.18em] text-[#4A3525]/75 font-semibold">
-              Spread {safeSpreadIndex + 1} of {totalSpreads}
+              {activeSpread?.leftPage?.isCover
+                ? `Cover & Page 1 of ${totalPages}`
+                : `Pages ${activeSpread?.leftPage?.pageNumber}–${activeSpread?.rightPage?.pageNumber} of ${totalPages}`}{' '}
+              <span className="opacity-70">({filteredItems.length} Items)</span>
             </p>
             <div className="book-page-navigation flex items-center gap-2">
               <button

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 const FALLBACK_IMAGE = '/images/menu/fallback.jpg';
 
@@ -11,6 +11,11 @@ export default function MenuImage({
 }) {
   const [imgSrc, setImgSrc] = useState(src || FALLBACK_IMAGE);
   const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    setImgSrc(src || FALLBACK_IMAGE);
+    setLoaded(false);
+  }, [src]);
 
   const handleError = () => {
     if (imgSrc !== FALLBACK_IMAGE) {
