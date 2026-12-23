@@ -61,13 +61,6 @@ export const FUN_MASTI_ITEMS = [
     imageUrl: '/images/fun-masti/fm-foosball-lounge.jpg',
   },
   {
-    id: 'fm-indoor-games',
-    title: 'Indoor Games & Booths',
-    mood: 'Games & Masti',
-    caption: 'Geometric gold-lit walls framing lively table games and chill corners.',
-    imageUrl: findEnvImage('473377796_'),
-  },
-  {
     id: 'fm-emerald-glasshouse',
     title: 'Emerald Neon Glasshouse',
     mood: 'Late-Night Vibes',

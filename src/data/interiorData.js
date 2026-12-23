@@ -21,7 +21,6 @@ export const INTERIOR_SPACES = [
   'All Spaces',
   'Glasshouse',
   'Rooftop Cabana',
-  'Indoor Lounge',
 ];
 
 export const INTERIOR_PHOTOS = [
@@ -51,14 +50,5 @@ export const INTERIOR_PHOTOS = [
     imageUrl: '/images/rooftop-canopy.jpg',
     isHd: true,
     featured: true,
-  },
-  {
-    id: 'int-indoor-lounge',
-    title: 'Honeycomb Indoor Lounge',
-    space: 'Indoor Lounge',
-    caption: 'Geometric gold-lit honeycomb walls, cushioned booths & foosball table.',
-    imageUrl: findImage(enviromentModules, '473377796_'),
-    isHd: true,
-    featured: false,
   },
 ].filter((item) => Boolean(item.imageUrl));

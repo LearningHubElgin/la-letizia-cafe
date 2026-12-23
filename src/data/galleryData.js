@@ -34,7 +34,6 @@ const ROOT_FILE_CATEGORY_MAP = {
   '472878156_18053599430302432_3152051127191105979_n.jpg': 'Moment and Environment',
   '473582917_1108739244245208_3917173614259192883_n.jpg': 'Moment and Environment',
   '473589607_1108739117578554_4648928340667167994_n.jpg': 'Moment and Environment',
-  '473377796_1108739000911899_517711597860447201_n.jpg': 'Moment and Environment',
   '486357236_1090149466463503_2379542195205486324_n.jpg': 'Moment and Environment',
   '471981155_1097331028719363_3259156384597991970_n.jpg': 'Moment and Environment',
   '485990190_1089299349881848_6911688042675953519_n.jpg': 'Food Image',
@@ -70,10 +69,6 @@ const PHOTO_CONTEXT_MAP = {
   '472878156': {
     title: 'Picture-Perfect Rooftop Nights',
     caption: 'City skyline views, neon glow, and unhurried evenings open till late.',
-  },
-  '473377796': {
-    title: 'Honeycomb Indoor Lounge',
-    caption: 'Geometric gold-lit walls framing indoor games and plush booth corners.',
   },
   '473582917': {
     title: 'Sunlit Glasshouse Dining',
