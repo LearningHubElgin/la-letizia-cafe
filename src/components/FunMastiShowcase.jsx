@@ -150,7 +150,7 @@ export default function FunMastiShowcase() {
             Fun &amp; Masti
           </h2>
           <p className="text-sm sm:text-base text-[#FAF6F0]/80 mt-1.5 max-w-xl">
-            After-college meet-ups, rooftop celebrations, foosball battles, and
+            After-college meet-ups, rooftop celebrations, cozy evening vibes, and
             late-night laughter with your squad.
           </p>
         </div>

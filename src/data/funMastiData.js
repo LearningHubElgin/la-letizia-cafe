@@ -54,13 +54,6 @@ export const FUN_MASTI_ITEMS = [
     imageUrl: '/images/fun-masti/fm-rooftop-party.jpg',
   },
   {
-    id: 'fm-foosball-lounge',
-    title: 'Foosball & Honeycomb Lounge',
-    mood: 'Games & Masti',
-    caption: 'Friendly foosball rivalries, match screenings, and cozy booth seating.',
-    imageUrl: '/images/fun-masti/fm-foosball-lounge.jpg',
-  },
-  {
     id: 'fm-emerald-glasshouse',
     title: 'Emerald Neon Glasshouse',
     mood: 'Late-Night Vibes',

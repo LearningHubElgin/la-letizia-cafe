@@ -54,10 +54,6 @@ const PHOTO_CONTEXT_MAP = {
     title: 'Friends & Rooftop Hangouts',
     caption: 'Late-night conversations and laughter under our starry rooftop lights.',
   },
-  '471958807': {
-    title: 'Foosball & Honeycomb Lounge',
-    caption: 'Friendly foosball games, screen lounge, and cushioned booth seating.',
-  },
   '471978768': {
     title: 'Warm Edison Rope Glow',
     caption: 'Hand-knotted rope pendant lights casting a golden evening glow.',
